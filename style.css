@@ -82,3 +82,12 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .tabs a{border:2px solid #116466;background:#fff;color:#116466;border-radius:8px;padding:9px 20px;font-size:15px;font-weight:bold;text-decoration:none;transition:all .3s ease}
 .tabs a:hover{background:#116466;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,100,102,.35)}
 .tabs a.active{background:#116466;color:#fff}
+
+.site-footer{background:#2C3531;color:#D1E8E2;padding:44px 6vw 0;margin-top:20px;text-align:left}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-bottom:32px}
+.site-footer h4{color:#FFCB9A;margin:0 0 14px;font-size:17px}
+.site-footer a{display:block;color:#D1E8E2;text-decoration:none;margin:8px 0;transition:color .25s ease}
+.site-footer a:hover{color:#FFCB9A}
+.site-footer p{margin:8px 0}
+.footer-bottom{border-top:1px solid #116466;padding:18px 0;text-align:center;color:#D9B08C;font-size:14px}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr}}
