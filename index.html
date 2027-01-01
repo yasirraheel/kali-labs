@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
 <title>Kali Lab - Security+ and Ethical Hacking Practice</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><div class="topnote">Attack - Defense - Practice</div></div>
@@ -27,6 +27,54 @@
 
 <main>
 <section class="panel active" id="home">
+<article class="article">
+<h2>Lab Setup - Complete Guide A to Z</h2>
+<p><strong>Maqsad.</strong> Do Kali machines is liye hain ke ek attacker bane aur doosri victim. Kali-1 se scan, password attack aur netcat chalega, Kali-2 par service chalegi aur wahi target hogi. Beech mein do Cisco router hain, taake traffic asal network ki tarah route ho, firewall aur ACL ka asar bhi asal jaisa dikhe. Jab tak dono taraf ping successful nahi hoti, koi practice shuru nahi hoti. Pehla kaam hamesha lab setup aur ping hai.</p>
+<h3>Step 1 - Kali download karo</h3>
+<p>Ready VMware image download karo, install karne ki zaroorat nahi. Official page: <a href="https://www.kali.org/get-kali/#kali-virtual-machines" target="_blank" rel="noopener">kali.org - Kali Virtual Machines</a>. Wahan VMware wala 64-bit image lo. File .7z hogi, takreeban 3.6 GB.</p>
+<h3>Step 2 - Extract karo</h3>
+<p>Download ki hui .7z file ko 7-Zip se extract karo. Andar ek folder milega jis mein .vmx file hogi. Yehi machine ki pehchan hai. Folder ko aisi jagah rakho jahan se delete na ho, kyunke linked clone parent folder par chalta hai.</p>
+<h3>Step 3 - VMware mein lao</h3>
+<p>VMware Workstation kholo, Open a Virtual Machine par click karo, extract kiye hue folder ki .vmx file select karo. Machine list mein aa jayegi. Login username kali hai aur password bhi kali hai. Pehle login ke baad password badalna achi aadat hai, lekin is lab mein default password hi password attack ki practice ke liye rakha gaya hai.</p>
+<h3>Step 4 - Doosri Kali banao</h3>
+<p>Pehli Kali ko Kali-1 rakho. Doosri ke liye Linked Clone banao, is se disk space bachta hai. Clone ka naam Kali-2 rakho. Dono ke hostname alag karo taake terminal par pata chale kis machine par ho.</p>
+<div class="cmd"><code>sudo hostnamectl set-hostname kali-1</code><button type="button">Copy</button></div>
+<ul><li>hostnamectl hostname set karne wala tool hai</li><li>set-hostname ka matlab hai naya naam lagao</li><li>Doosri machine par kali-2 likho</li></ul>
+<h3>Step 5 - VMnet adapter banao</h3>
+<p>VMware mein Edit, phir Virtual Network Editor kholo. Do naye host-only network banao. VMnet2 ko subnet 192.168.10.0 do, ye Kali-1 ki side hai. VMnet3 ko subnet 192.168.20.0 do, ye Kali-2 ki side hai. DHCP band rakho, kyunke address hum khud static denge, warna address badalta rahega aur har command mein naya address likhna parega.</p>
+<h3>Step 6 - Kali ke adapter set karo</h3>
+<p>Kali-1 ki settings mein Network Adapter ko Custom karke VMnet2 select karo. Kali-2 ka adapter Custom karke VMnet3 select karo. NAT adapter dono se hata do, warna gateway confuse hota hai aur traffic router ko bypass karke seedha bahar chala jata hai. Internet router ke NAT se ayega, bilkul asal network ki tarah.</p>
+<h3>Step 7 - GNS3 mein Cloud aur router</h3>
+<p>GNS3 mein ek Cloud node rakho. Us ke eth2 ko VMnet2 se aur eth3 ko VMnet3 se joro. Cloud ka eth1 VMware NAT wale VMnet8 se joro, ye internet ka rasta hai. Do Cisco router rakho, R1 aur R2. R1 ka ek interface Cloud eth2 se, doosra R2 se, teesra Cloud eth1 se joro. R2 ka ek interface Cloud eth3 se aur doosra R1 se joro.</p>
+<h3>Step 8 - Router address do</h3>
+<p>R1 par Kali-1 wali side ko 192.168.10.1 do, ye Kali-1 ka gateway hai. R2 par Kali-2 wali side ko 192.168.20.1 do, ye Kali-2 ka gateway hai. R1 aur R2 ke beech wale link par 10.10.10.1 aur 10.10.10.2 do.</p>
+<div class="cmd"><code>interface Ethernet0/2
+ip address 192.168.10.1 255.255.255.0
+no shutdown</code><button type="button">Copy</button></div>
+<ul><li>interface woh port hai jis par address lag raha hai</li><li>255.255.255.0 subnet mask hai, /24 ka matlab hai pehle teen hisse network ke hain</li><li>no shutdown port ko on karta hai</li></ul>
+<h3>Step 9 - Routing karwao</h3>
+<p>R1 ko Kali-2 ke network ka rasta batao, aur R2 ko Kali-1 ke network ka. Bina is ke packet ek taraf jayega aur jawab wapas nahi ayega.</p>
+<div class="cmd"><code>ip route 192.168.20.0 255.255.255.0 10.10.10.2</code><button type="button">Copy</button></div>
+<ul><li>ip route ka matlab hai static rasta lagao</li><li>192.168.20.0 woh network hai jahan jana hai</li><li>10.10.10.2 agla router hai, isay next hop kehte hain</li><li>R2 par is ka ulta likho, 192.168.10.0 ka rasta 10.10.10.1 se</li></ul>
+<h3>Step 10 - Kali ko static address aur gateway do</h3>
+<p>Har Kali ko apna pakka address, gateway aur DNS do. Gateway woh router hai jo doosre network aur internet ka rasta janta hai.</p>
+<div class="cmd"><code>sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 192.168.10.128/24 ipv4.gateway 192.168.10.1 ipv4.dns 8.8.8.8</code><button type="button">Copy</button></div>
+<ul><li>nmcli Network Manager ka command line tool hai</li><li>con mod ka matlab hai connection modify karo</li><li>ipv4.method manual ka matlab hai address khud denge, DHCP nahi</li><li>ipv4.addresses machine ka apna address hai</li><li>ipv4.gateway router ka address hai</li><li>ipv4.dns 8.8.8.8 naam ko address mein badalne wala server hai</li><li>Kali-2 par address 192.168.20.128/24 aur gateway 192.168.20.1 likho</li></ul>
+<div class="cmd"><code>sudo nmcli con up "Wired connection 1"</code><button type="button">Copy</button></div>
+<ul><li>con up connection ko nayi settings ke sath dobara on karta hai</li></ul>
+<h3>Step 11 - Internet ke liye NAT</h3>
+<p>R1 par NAT overload lagao taake dono Kali network internet par ja saken. Andar wale interface NAT inside aur internet wala NAT outside hota hai. ACL mein sirf apne do network allow karo, any-any kabhi nahi.</p>
+<div class="cmd"><code>access-list 10 permit 192.168.10.0 0.0.0.255
+access-list 10 permit 192.168.20.0 0.0.0.255
+ip nat inside source list 10 interface Ethernet0/1 overload</code><button type="button">Copy</button></div>
+<ul><li>access-list 10 woh list hai jis ke address translate honge</li><li>0.0.0.255 wildcard mask hai, aakhri hisse ke sare address allow hain</li><li>overload ka matlab hai ek hi bahar wale address par bohat si machinein port badal kar chalen</li></ul>
+<h3>Step 12 - Ping se tasdeeq karo</h3>
+<p>Ab dono taraf ping karo. Ye lab ki bunyad hai.</p>
+<div class="cmd"><code>ping -c 3 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>ping doosri machine ko awaz deta hai ke zinda ho</li><li>-c 3 ka matlab hai sirf teen packet bhejo</li><li>0% loss aye to routing theek hai</li><li>Phir Kali-2 se Kali-1 ko ping karo, dono taraf kamyabi zaroori hai</li><li>Internet check ke liye ping -c 3 8.8.8.8 chalao</li></ul>
+<p><strong>Natija.</strong> Kali-1 attacker hai, Kali-2 victim hai, beech mein asal routing hai. Ab Nmap, Hydra aur netcat ki practice asal network par hogi, ek hi machine ke andar band nahi hogi.</p>
+</article>
+
 <div class="grid">
 <div class="card"><h2>Lab Setup</h2><span class="tag">Done</span>
 <ul><li>Kali-1: 192.168.10.128, gateway R1 192.168.10.1, VMnet2</li><li>Kali-2: 192.168.20.128, gateway R2 192.168.20.1, VMnet3</li><li>R1 NAT overload for internet, DNS 8.8.8.8</li><li>Practice only on own lab machines</li></ul></div>
@@ -104,7 +152,7 @@
 </main>
 
 <footer>Kali Lab - updated as practice moves forward</footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 <button id="toTop" title="Back to top">&#8593;</button>
 </body>
 </html>
