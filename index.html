@@ -9,6 +9,10 @@
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#D1E8E2;color:#2C3531}
+.topbar{background:#2C3531;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 6vw}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:bold;letter-spacing:1px}
+.mark{width:42px;height:42px;border-radius:10px;background:#116466;border:2px solid #FFCB9A;color:#FFCB9A;display:flex;align-items:center;justify-content:center;font-size:18px}
+.topnote{color:#D9B08C;font-size:14px}
 .hero{background:linear-gradient(120deg,#2C3531 0%,#116466 70%);color:#fff;padding:56px 6vw 44px;width:100%}
 .logo{width:64px;height:64px;border-radius:16px;background:#116466;border:2px solid #FFCB9A;color:#FFCB9A;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;letter-spacing:2px;margin-bottom:18px}
 .hero .kicker{color:#FFCB9A;letter-spacing:4px;font-size:13px;font-weight:bold}
@@ -37,12 +41,16 @@ li{margin:4px 0;overflow-wrap:break-word}
 .seq span{background:#116466;color:#fff;border-radius:20px;padding:7px 16px;font-size:14px}
 footer{text-align:center;color:#116466;padding:22px;font-size:14px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}}
-@media(max-width:480px){.hero{padding:36px 20px 30px}.hero h1{font-size:36px}.tabs,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.topbar{background:#2C3531;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 6vw}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:bold;letter-spacing:1px}
+.mark{width:42px;height:42px;border-radius:10px;background:#116466;border:2px solid #FFCB9A;color:#FFCB9A;display:flex;align-items:center;justify-content:center;font-size:18px}
+.topnote{color:#D9B08C;font-size:14px}
+.hero{padding:36px 20px 30px}.hero h1{font-size:36px}.tabs,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="brand"><span class="mark">KL</span><span>Kali Lab</span></div><div class="topnote">Security+ - Ethical Hacking</div></div>
 <header class="hero">
-<div class="logo">KL</div>
 <div class="kicker">SECURITY+ - ETHICAL HACKING - HANDS ON LAB</div>
 <h1>KALI <span>LAB</span></h1>
 <p>Two Kali machines, two Cisco routers, one step at a time. Attack and defense together, every command with every flag explained.</p>
