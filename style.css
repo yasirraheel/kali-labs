@@ -103,3 +103,10 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 
 .open-link{display:inline-block;border:2px solid #116466;color:#116466;border-radius:8px;padding:8px 22px;font-weight:bold;text-decoration:none;transition:all .25s ease}
 .open-link:hover{background:#116466;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,100,102,.35);text-decoration:none}
+
+.weight{display:flex;align-items:center;gap:12px;margin:14px 0}
+.weight-badge{background:#116466;color:#FFCB9A;font-size:22px;font-weight:bold;border-radius:8px;padding:6px 16px}
+.weight-text{color:#116466;font-weight:bold}
+.weight-bar{flex:1;height:10px;background:#D1E8E2;border-radius:6px;overflow:hidden}
+.weight-bar span{display:block;height:100%;background:#D9B08C;border-radius:6px}
+.facts{line-height:1.9}
