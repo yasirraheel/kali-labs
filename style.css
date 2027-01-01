@@ -119,3 +119,9 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .facts-table a{color:#116466;font-weight:bold;text-decoration:none}
 .facts-table a:hover{text-decoration:underline}
 .facts-table .total td{background:#D9B08C;font-weight:bold;color:#2C3531}
+.facts-table{border:1px solid #cfe3de;border-radius:12px;overflow:hidden}
+.facts-table th,.facts-table td{border:0;border-bottom:1px solid #e3efec;padding:13px 18px}
+.facts-table th{background:#eef6f3;color:#116466;font-weight:bold;width:30%}
+.facts-table tr:nth-child(even) td{background:#fbfdfc}
+.facts-table tr:last-child th,.facts-table tr:last-child td{border-bottom:0}
+.facts-table .total td{background:#f7ecdd;color:#2C3531}
