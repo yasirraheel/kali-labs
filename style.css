@@ -133,3 +133,6 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 
 .lang-select{margin-left:auto;margin-right:14px;background:#2C3531;color:#FFCB9A;border:1px solid #D9B08C;border-radius:8px;padding:8px 12px;font-weight:bold;cursor:pointer}
 .lang-select:hover{background:#116466;color:#fff}
+.lang-select{background:transparent;color:#FFCB9A;border:1px solid #D9B08C;border-radius:8px;padding:7px 12px;font-weight:bold;font-size:15px}
+.lang-select:hover{background:#116466;color:#fff}
+.lang-select option{background:#2C3531;color:#fff}
