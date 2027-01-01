@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kali Lab - Security+ and Ethical Hacking Practice</title>
+<style>
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#D1E8E2;color:#2C3531;line-height:1.6}
+header{background:#116466;color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:32px;letter-spacing:2px}
+header p{margin:0;color:#FFCB9A}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fff;border-radius:14px;padding:22px;margin:0 0 18px;box-shadow:0 2px 10px rgba(44,53,49,.12);min-width:0}
+.card h2{margin:0 0 6px;color:#116466;font-size:22px}
+.tag{display:inline-block;background:#FFCB9A;color:#2C3531;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:bold;margin-bottom:10px}
+.tag.done{background:#D9B08C}
+code{display:block;background:#2C3531;color:#D1E8E2;border-radius:8px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap;font-size:15px}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0;overflow-wrap:break-word}
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.seq span{background:#116466;color:#fff;border-radius:20px;padding:6px 14px;font-size:14px}
+footer{text-align:center;color:#116466;padding:20px;font-size:14px}
+@media(max-width:480px){header h1{font-size:24px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>KALI LAB</h1>
+<p>Security+ and Ethical Hacking Practice - Step by Step</p>
+</header>
+<main>
+
+<div class="card">
+<h2>Lab Setup</h2>
+<span class="tag done">Done</span>
+<ul>
+<li>Kali-1: 192.168.10.128, gateway R1 192.168.10.1, VMnet2</li>
+<li>Kali-2: 192.168.20.128, gateway R2 192.168.20.1, VMnet3</li>
+<li>R1 NAT overload for internet, DNS 8.8.8.8</li>
+<li>Practice only on own lab machines</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Ethical Hacking Sequence</h2>
+<div class="seq">
+<span>1 Reconnaissance</span><span>2 Enumeration</span><span>3 Vulnerability Analysis</span><span>4 Exploitation</span><span>5 Post Exploitation</span><span>6 Reporting</span>
+</div>
+<p>Defense runs in reverse at every step: close ports, hide banners, update versions, firewall, check logs.</p>
+</div>
+
+<div class="card">
+<h2>Step 1 - Nmap Reconnaissance</h2>
+<span class="tag done">Done</span>
+<p>Nmap means Network Mapper. It scans many ports at once and reports open ports, services and versions.</p>
+<code>nmap 192.168.20.128</code>
+<ul>
+<li>Basic scan. Result: 22/tcp open ssh, 999 closed ports</li>
+<li>Closed means host refused. Filtered means no reply, firewall dropping</li>
+</ul>
+<code>nmap -sV 192.168.20.128</code>
+<ul>
+<li>-s means scan type, capital V means Version</li>
+<li>Small v means verbose, different option</li>
+<li>Result: OpenSSH 10.6p2 Debian, protocol 2.0</li>
+</ul>
+<code>sudo nmap -O 192.168.20.128</code>
+<ul>
+<li>sudo means Super User Do, admin power</li>
+<li>Capital O means Operating System detection</li>
+<li>OS fingerprinting is not always exact</li>
+</ul>
+<code>nmap -v --open --top-ports 500 192.168.20.128</code>
+<ul>
+<li>-v verbose, results shown as they are found</li>
+<li>--open shows only open ports</li>
+<li>--top-ports 500 checks the 500 most common ports first</li>
+</ul>
+<code>nmap -D 192.168.20.50,192.168.20.51,ME 192.168.20.128</code>
+<ul>
+<li>Capital D means Decoy, fake source addresses sent with the real one</li>
+<li>ME means my real address hidden among decoys</li>
+<li>Defender catches it through logs, MAC address, timing and TTL correlation</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Step 2 - Web Service and Directory Listing</h2>
+<span class="tag done">Done</span>
+<code>python3 -m http.server 8000</code>
+<ul>
+<li>Run on Kali-2. -m means module, http.server is the module name, 8000 is the port</li>
+<li>HTTP means HyperText Transfer Protocol</li>
+</ul>
+<code>nmap -sV -p 8000 192.168.20.128</code>
+<ul>
+<li>-p means port in Nmap</li>
+<li>Result showed Python version. That is information disclosure</li>
+</ul>
+<code>curl http://192.168.20.128:8000</code>
+<ul>
+<li>curl means Client URL</li>
+<li>Directory listing exposed the home folder. Never run a web service from the home folder</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Step 3 - Password Attacks</h2>
+<span class="tag done">Done</span>
+<code>hydra -l kali -P pass.txt ssh://192.168.20.128</code>
+<ul>
+<li>-l small L means login username</li>
+<li>Capital P means password file, small p means one password</li>
+<li>Dictionary attack tries passwords from a prepared list</li>
+<li>Brute force tries every combination</li>
+<li>Password spraying tries one common password against many usernames</li>
+<li>Default credentials were found. Defense: strong passphrase, SSH key login, lockout, MFA</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Step 4 - Netcat</h2>
+<span class="tag done">Done</span>
+<p>Payload is the real data inside a packet. Header carries address and port, payload carries the message. Netcat sends and receives data on one connection. Nmap scans, netcat talks.</p>
+<code>nc -lvnp 4444</code>
+<ul>
+<li>Run on Kali-2, the listening side</li>
+<li>nc is netcat, -l small L listen, -v verbose, -n numeric only, -p port</li>
+<li>4444 is above 1024, so no sudo needed</li>
+</ul>
+<code>nc -vn 192.168.20.128 4444</code>
+<ul>
+<li>Run on Kali-1, the connecting side</li>
+<li>Typed text travels as payload, plain text, no encryption</li>
+<li>Wireshark filter tcp.port == 4444 shows the payload inside the packet</li>
+</ul>
+<code>nc -vn 192.168.20.128 22</code>
+<ul>
+<li>Banner grabbing. The SSH service itself sends its name and version</li>
+<li>Victim does not need netcat running for banner grabbing</li>
+<li>Common ports: 22 SSH, 21 FTP, 25 SMTP, 80 HTTP, 443 HTTPS</li>
+<li>Services can run on non-standard ports, for example SSH on 2222. Nmap finds them</li>
+</ul>
+<ul>
+<li>Bind shell: netcat listens on victim, attacker connects. Firewall often blocks incoming</li>
+<li>Reverse shell: netcat listens on attacker, payload on victim connects back. Outgoing is often allowed</li>
+<li>Listener benefit: payload calls back, shell and files come through that connection</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Next Steps</h2>
+<span class="tag">Coming</span>
+<ul>
+<li>Vulnerability analysis from service versions</li>
+<li>Manual HTTP request with netcat, without a browser</li>
+<li>Reverse shell practice inside own lab</li>
+<li>Scapy packet crafting after netcat</li>
+<li>Defense: router ACL, firewall policy, rescan, logs</li>
+<li>FortiGate policy and logs later</li>
+</ul>
+</div>
+
+</main>
+<footer>Kali Lab - updated as practice moves forward</footer>
+</body>
+</html>
