@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
+<title>Nmap - Reconnaissance and Enumeration - Kali Lab</title>
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><div class="topnote">Attack - Defense - Practice</div></div>
+<nav class="tabs"><a href="index.html">Home</a><a href="lab-setup.html">Lab Setup</a><a href="nmap.html" class="active">Nmap</a><a href="web-service.html">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a><a href="next-steps.html">Next Steps</a></nav>
+<main><article class="article"><h2>Nmap - Reconnaissance and Enumeration</h2>
+<p><strong>Maqsad.</strong> Nmap ka full naam Network Mapper hai. Attack se pehle ye pata lagana hota hai ke target par kaun se port khulay hain, un par kaun si service chal rahi hai aur us ka version kya hai. Yehi reconnaissance aur enumeration hai. Defense ki taraf se yehi scan logs mein dikhta hai, is liye defender ko bhi ye samajhna zaroori hai.</p>
+<h3>Step 1 - Basic scan</h3><div class="cmd"><code>nmap 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>Sirf address dene se Nmap sab se aam 1000 port check karta hai</li><li>Result mein 22/tcp open ssh aya, baqi 999 port closed thay</li><li>Closed ka matlab hai machine ne jawab de kar mana kar diya</li><li>Filtered ka matlab hai jawab hi nahi aya, beech mein firewall packet gira raha hai</li></ul>
+<h3>Step 2 - Service version</h3><div class="cmd"><code>nmap -sV 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>-s scan type wala khana hai</li><li>Capital V ka matlab hai Version, service ka naam aur version nikalo</li><li>Chhota v verbose hota hai, woh alag cheez hai, ghalti se woh mat likhna</li><li>Result mein OpenSSH 10.6p2 Debian aya, protocol 2.0</li><li>Version pata chal jaye to us version ki kamzori dhoondhna asan ho jata hai, yehi vulnerability analysis ki bunyad hai</li></ul>
+<h3>Step 3 - Operating system detection</h3><div class="cmd"><code>sudo nmap -O 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>sudo ka matlab hai Super User Do, admin power se chalao</li><li>Capital O ka matlab hai Operating System detection</li><li>Nmap packet ke jawab ka andaz dekh kar OS ka andaza lagata hai</li><li>Har dafa exact jawab nahi milta, naye kernel par andaza ghalat bhi ho sakta hai</li></ul>
+<h3>Step 4 - Live results</h3><div class="cmd"><code>nmap -v --open --top-ports 500 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>-v verbose hai, result miltay hi screen par ata hai, aakhir tak intezar nahi karna parta</li><li>--open sirf khulay port dikhata hai</li><li>--top-ports 500 sab se aam 500 port pehle check karta hai</li><li>Poore 65535 port har dafa zaroori nahi hotay, waqt bachta hai</li></ul>
+<h3>Step 5 - Decoy scan</h3><div class="cmd"><code>nmap -D 192.168.20.50,192.168.20.51,ME 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>Capital D ka matlab hai Decoy, nakli source address</li><li>ME ka matlab hai mera asal address bhi in nakli addresson ke beech chhupa do</li><li>Target ke logs mein teen address dikhenge, asal wala pehchanna mushkil hoga</li><li>Defender phir bhi pakar sakta hai, logs mila kar, MAC address dekh kar, timing aur TTL mila kar</li><li>Scan sirf apni lab mein karo, bina ijazat kisi aur ke network par scan jurm hai</li></ul>
+<p><strong>Natija.</strong> Nmap ne bata diya kaun sa darwaza khula hai aur us ke peeche kaun si service hai. Agla step us service se baat karna hai, woh netcat ka kaam hai.</p></article></main>
+<footer>Kali Lab - updated as practice moves forward</footer>
+<button id="toTop" title="Back to top">&#8593;</button>
+<script src="script.js?v=8"></script>
+</body>
+</html>

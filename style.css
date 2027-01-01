@@ -78,3 +78,7 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .hero .chips span{border-radius:8px}
 .seq span{border-radius:8px}
 .cmd button{border-radius:6px}
+
+.tabs a{border:2px solid #116466;background:#fff;color:#116466;border-radius:8px;padding:9px 20px;font-size:15px;font-weight:bold;text-decoration:none;transition:all .3s ease}
+.tabs a:hover{background:#116466;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,100,102,.35)}
+.tabs a.active{background:#116466;color:#fff}

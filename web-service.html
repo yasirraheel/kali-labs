@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
+<title>Web Service and Directory Listing - Kali Lab</title>
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><div class="topnote">Attack - Defense - Practice</div></div>
+<nav class="tabs"><a href="index.html">Home</a><a href="lab-setup.html">Lab Setup</a><a href="nmap.html">Nmap</a><a href="web-service.html" class="active">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a><a href="next-steps.html">Next Steps</a></nav>
+<main><article class="article"><h2>Web Service and Directory Listing</h2>
+<p><strong>Maqsad.</strong> Samajhna hai ke web service khulnay se kitni maloomat bahar jati hai, aur ghalat jagah se service chalane se poora folder duniya ke saamne aa jata hai.</p>
+<h3>Step 1 - Kali-2 par web service chalao</h3><div class="cmd"><code>python3 -m http.server 8000</code><button type="button">Copy</button></div>
+<ul><li>python3 Python version 3 hai</li><li>-m ka matlab hai module chalao</li><li>http.server module ka naam hai, HTTP ka full naam HyperText Transfer Protocol hai</li><li>8000 woh port hai jis par service sunegi</li></ul>
+<h3>Step 2 - Kali-1 se scan karo</h3><div class="cmd"><code>nmap -sV -p 8000 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li>-p Nmap mein port ka matlab hai, har tool ke option alag hotay hain</li><li>Result mein Python ka version nazar aya</li><li>Version dikhana information disclosure hai, attacker ko kamzori dhoondhne mein madad milti hai</li></ul>
+<h3>Step 3 - Service se data mango</h3><div class="cmd"><code>curl http://192.168.20.128:8000</code><button type="button">Copy</button></div>
+<ul><li>curl ka full naam Client URL hai, ye browser ke baghair web se data mangta hai</li><li>Address ke baad colon 8000 port batata hai</li><li>Jawab mein Kali-2 ke home folder ki poori list aa gayi</li><li>Isay directory listing kehte hain, ye ek mashhoor kamzori hai</li><li>Web service kabhi home folder se mat chalao, hamesha alag khali folder rakho aur authentication lagao</li></ul>
+<h3>Step 4 - Service band karo</h3>
+<p>Kali-2 par Ctrl+C dabao, service band ho jayegi. Phir dobara scan karke tasdeeq karo ke port closed hai. Kaam khatam honay par service band karna bhi defense ka hissa hai.</p></article></main>
+<footer>Kali Lab - updated as practice moves forward</footer>
+<button id="toTop" title="Back to top">&#8593;</button>
+<script src="script.js?v=8"></script>
+</body>
+</html>

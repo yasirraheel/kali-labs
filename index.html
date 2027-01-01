@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
 <title>Kali Lab - Security+ and Ethical Hacking Practice</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><div class="topnote">Attack - Defense - Practice</div></div>
@@ -16,18 +16,10 @@
 <div class="chips"><span>Kali-1 192.168.10.128</span><span>Kali-2 192.168.20.128</span><span>R1 - R2 Routing</span><span>NAT Overload</span></div>
 </header>
 
-<nav class="tabs">
-<button class="active" data-tab="home">Home</button>
-<button data-tab="setup">Lab Setup</button>
-<button data-tab="nmap">Nmap</button>
-<button data-tab="web">Web Service</button>
-<button data-tab="password">Password Attacks</button>
-<button data-tab="netcat">Netcat</button>
-<button data-tab="next">Next Steps</button>
-</nav>
+<nav class="tabs"><a href="index.html" class="active">Home</a><a href="lab-setup.html">Lab Setup</a><a href="nmap.html">Nmap</a><a href="web-service.html">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a><a href="next-steps.html">Next Steps</a></nav>
 
 <main>
-<section class="panel active" id="home">
+<section id="home">
 
 <div class="grid">
 <div class="card"><h2>Lab Setup</h2><ul><li>Kali-1: 192.168.10.128, gateway R1 192.168.10.1, VMnet2</li><li>Kali-2: 192.168.20.128, gateway R2 192.168.20.1, VMnet3</li><li>R1 NAT overload for internet, DNS 8.8.8.8</li><li>Practice only on own lab machines</li></ul></div>
@@ -37,113 +29,14 @@
 </div>
 </section>
 
-<section class="panel" id="setup"><article class="article">
-<h2>Lab Setup - Complete Guide</h2>
-<p><strong>Maqsad.</strong> Do Kali machines is liye hain ke ek attacker bane aur doosri victim. Kali-1 se scan, password attack aur netcat chalega, Kali-2 par service chalegi aur wahi target hogi. Beech mein do Cisco router hain, taake traffic asal network ki tarah route ho, firewall aur ACL ka asar bhi asal jaisa dikhe. Jab tak dono taraf ping successful nahi hoti, koi practice shuru nahi hoti. Pehla kaam hamesha lab setup aur ping hai.</p>
-<h3>Step 1 - Kali download karo</h3>
-<p>Ready VMware image download karo, install karne ki zaroorat nahi. Official page: <a href="https://www.kali.org/get-kali/#kali-virtual-machines" target="_blank" rel="noopener">kali.org - Kali Virtual Machines</a>. Wahan VMware wala 64-bit image lo. File .7z hogi, takreeban 3.6 GB.</p>
-<h3>Step 2 - Extract karo</h3>
-<p>Download ki hui .7z file ko 7-Zip se extract karo. Andar ek folder milega jis mein .vmx file hogi. Yehi machine ki pehchan hai. Folder ko aisi jagah rakho jahan se delete na ho, kyunke linked clone parent folder par chalta hai.</p>
-<h3>Step 3 - VMware mein lao</h3>
-<p>VMware Workstation kholo, Open a Virtual Machine par click karo, extract kiye hue folder ki .vmx file select karo. Machine list mein aa jayegi. Login username kali hai aur password bhi kali hai. Pehle login ke baad password badalna achi aadat hai, lekin is lab mein default password hi password attack ki practice ke liye rakha gaya hai.</p>
-<h3>Step 4 - Doosri Kali banao</h3>
-<p>Pehli Kali ko Kali-1 rakho. Doosri ke liye Linked Clone banao, is se disk space bachta hai. Clone ka naam Kali-2 rakho. Dono ke hostname alag karo taake terminal par pata chale kis machine par ho.</p>
-<div class="cmd"><code>sudo hostnamectl set-hostname kali-1</code><button type="button">Copy</button></div>
-<ul><li>hostnamectl hostname set karne wala tool hai</li><li>set-hostname ka matlab hai naya naam lagao</li><li>Doosri machine par kali-2 likho</li></ul>
-<h3>Step 5 - VMnet adapter banao</h3>
-<p>VMware mein Edit, phir Virtual Network Editor kholo. Do naye host-only network banao. VMnet2 ko subnet 192.168.10.0 do, ye Kali-1 ki side hai. VMnet3 ko subnet 192.168.20.0 do, ye Kali-2 ki side hai. DHCP band rakho, kyunke address hum khud static denge, warna address badalta rahega aur har command mein naya address likhna parega.</p>
-<h3>Step 6 - Kali ke adapter set karo</h3>
-<p>Kali-1 ki settings mein Network Adapter ko Custom karke VMnet2 select karo. Kali-2 ka adapter Custom karke VMnet3 select karo. NAT adapter dono se hata do, warna gateway confuse hota hai aur traffic router ko bypass karke seedha bahar chala jata hai. Internet router ke NAT se ayega, bilkul asal network ki tarah.</p>
-<h3>Step 7 - GNS3 mein Cloud aur router</h3>
-<p>GNS3 mein ek Cloud node rakho. Us ke eth2 ko VMnet2 se aur eth3 ko VMnet3 se joro. Cloud ka eth1 VMware NAT wale VMnet8 se joro, ye internet ka rasta hai. Do Cisco router rakho, R1 aur R2. R1 ka ek interface Cloud eth2 se, doosra R2 se, teesra Cloud eth1 se joro. R2 ka ek interface Cloud eth3 se aur doosra R1 se joro.</p>
-<h3>Step 8 - Router address do</h3>
-<p>R1 par Kali-1 wali side ko 192.168.10.1 do, ye Kali-1 ka gateway hai. R2 par Kali-2 wali side ko 192.168.20.1 do, ye Kali-2 ka gateway hai. R1 aur R2 ke beech wale link par 10.10.10.1 aur 10.10.10.2 do.</p>
-<div class="cmd"><code>interface Ethernet0/2
-ip address 192.168.10.1 255.255.255.0
-no shutdown</code><button type="button">Copy</button></div>
-<ul><li>interface woh port hai jis par address lag raha hai</li><li>255.255.255.0 subnet mask hai, /24 ka matlab hai pehle teen hisse network ke hain</li><li>no shutdown port ko on karta hai</li></ul>
-<h3>Step 9 - Routing karwao</h3>
-<p>R1 ko Kali-2 ke network ka rasta batao, aur R2 ko Kali-1 ke network ka. Bina is ke packet ek taraf jayega aur jawab wapas nahi ayega.</p>
-<div class="cmd"><code>ip route 192.168.20.0 255.255.255.0 10.10.10.2</code><button type="button">Copy</button></div>
-<ul><li>ip route ka matlab hai static rasta lagao</li><li>192.168.20.0 woh network hai jahan jana hai</li><li>10.10.10.2 agla router hai, isay next hop kehte hain</li><li>R2 par is ka ulta likho, 192.168.10.0 ka rasta 10.10.10.1 se</li></ul>
-<h3>Step 10 - Kali ko static address aur gateway do</h3>
-<p>Har Kali ko apna pakka address, gateway aur DNS do. Gateway woh router hai jo doosre network aur internet ka rasta janta hai.</p>
-<div class="cmd"><code>sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 192.168.10.128/24 ipv4.gateway 192.168.10.1 ipv4.dns 8.8.8.8</code><button type="button">Copy</button></div>
-<ul><li>nmcli Network Manager ka command line tool hai</li><li>con mod ka matlab hai connection modify karo</li><li>ipv4.method manual ka matlab hai address khud denge, DHCP nahi</li><li>ipv4.addresses machine ka apna address hai</li><li>ipv4.gateway router ka address hai</li><li>ipv4.dns 8.8.8.8 naam ko address mein badalne wala server hai</li><li>Kali-2 par address 192.168.20.128/24 aur gateway 192.168.20.1 likho</li></ul>
-<div class="cmd"><code>sudo nmcli con up "Wired connection 1"</code><button type="button">Copy</button></div>
-<ul><li>con up connection ko nayi settings ke sath dobara on karta hai</li></ul>
-<h3>Step 11 - Internet ke liye NAT</h3>
-<p>R1 par NAT overload lagao taake dono Kali network internet par ja saken. Andar wale interface NAT inside aur internet wala NAT outside hota hai. ACL mein sirf apne do network allow karo, any-any kabhi nahi.</p>
-<div class="cmd"><code>access-list 10 permit 192.168.10.0 0.0.0.255
-access-list 10 permit 192.168.20.0 0.0.0.255
-ip nat inside source list 10 interface Ethernet0/1 overload</code><button type="button">Copy</button></div>
-<ul><li>access-list 10 woh list hai jis ke address translate honge</li><li>0.0.0.255 wildcard mask hai, aakhri hisse ke sare address allow hain</li><li>overload ka matlab hai ek hi bahar wale address par bohat si machinein port badal kar chalen</li></ul>
-<h3>Step 12 - Ping se tasdeeq karo</h3>
-<p>Ab dono taraf ping karo. Ye lab ki bunyad hai.</p>
-<div class="cmd"><code>ping -c 3 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>ping doosri machine ko awaz deta hai ke zinda ho</li><li>-c 3 ka matlab hai sirf teen packet bhejo</li><li>0% loss aye to routing theek hai</li><li>Phir Kali-2 se Kali-1 ko ping karo, dono taraf kamyabi zaroori hai</li><li>Internet check ke liye ping -c 3 8.8.8.8 chalao</li></ul>
-<p><strong>Natija.</strong> Kali-1 attacker hai, Kali-2 victim hai, beech mein asal routing hai. Ab Nmap, Hydra aur netcat ki practice asal network par hogi, ek hi machine ke andar band nahi hogi.</p>
-</article>
-</section>
-<section class="panel" id="nmap"><article class="article"><h2>Nmap - Reconnaissance and Enumeration</h2>
-<p><strong>Maqsad.</strong> Nmap ka full naam Network Mapper hai. Attack se pehle ye pata lagana hota hai ke target par kaun se port khulay hain, un par kaun si service chal rahi hai aur us ka version kya hai. Yehi reconnaissance aur enumeration hai. Defense ki taraf se yehi scan logs mein dikhta hai, is liye defender ko bhi ye samajhna zaroori hai.</p>
-<h3>Step 1 - Basic scan</h3><div class="cmd"><code>nmap 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>Sirf address dene se Nmap sab se aam 1000 port check karta hai</li><li>Result mein 22/tcp open ssh aya, baqi 999 port closed thay</li><li>Closed ka matlab hai machine ne jawab de kar mana kar diya</li><li>Filtered ka matlab hai jawab hi nahi aya, beech mein firewall packet gira raha hai</li></ul>
-<h3>Step 2 - Service version</h3><div class="cmd"><code>nmap -sV 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>-s scan type wala khana hai</li><li>Capital V ka matlab hai Version, service ka naam aur version nikalo</li><li>Chhota v verbose hota hai, woh alag cheez hai, ghalti se woh mat likhna</li><li>Result mein OpenSSH 10.6p2 Debian aya, protocol 2.0</li><li>Version pata chal jaye to us version ki kamzori dhoondhna asan ho jata hai, yehi vulnerability analysis ki bunyad hai</li></ul>
-<h3>Step 3 - Operating system detection</h3><div class="cmd"><code>sudo nmap -O 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>sudo ka matlab hai Super User Do, admin power se chalao</li><li>Capital O ka matlab hai Operating System detection</li><li>Nmap packet ke jawab ka andaz dekh kar OS ka andaza lagata hai</li><li>Har dafa exact jawab nahi milta, naye kernel par andaza ghalat bhi ho sakta hai</li></ul>
-<h3>Step 4 - Live results</h3><div class="cmd"><code>nmap -v --open --top-ports 500 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>-v verbose hai, result miltay hi screen par ata hai, aakhir tak intezar nahi karna parta</li><li>--open sirf khulay port dikhata hai</li><li>--top-ports 500 sab se aam 500 port pehle check karta hai</li><li>Poore 65535 port har dafa zaroori nahi hotay, waqt bachta hai</li></ul>
-<h3>Step 5 - Decoy scan</h3><div class="cmd"><code>nmap -D 192.168.20.50,192.168.20.51,ME 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>Capital D ka matlab hai Decoy, nakli source address</li><li>ME ka matlab hai mera asal address bhi in nakli addresson ke beech chhupa do</li><li>Target ke logs mein teen address dikhenge, asal wala pehchanna mushkil hoga</li><li>Defender phir bhi pakar sakta hai, logs mila kar, MAC address dekh kar, timing aur TTL mila kar</li><li>Scan sirf apni lab mein karo, bina ijazat kisi aur ke network par scan jurm hai</li></ul>
-<p><strong>Natija.</strong> Nmap ne bata diya kaun sa darwaza khula hai aur us ke peeche kaun si service hai. Agla step us service se baat karna hai, woh netcat ka kaam hai.</p></article></section>
 
-<section class="panel" id="web"><article class="article"><h2>Web Service and Directory Listing</h2>
-<p><strong>Maqsad.</strong> Samajhna hai ke web service khulnay se kitni maloomat bahar jati hai, aur ghalat jagah se service chalane se poora folder duniya ke saamne aa jata hai.</p>
-<h3>Step 1 - Kali-2 par web service chalao</h3><div class="cmd"><code>python3 -m http.server 8000</code><button type="button">Copy</button></div>
-<ul><li>python3 Python version 3 hai</li><li>-m ka matlab hai module chalao</li><li>http.server module ka naam hai, HTTP ka full naam HyperText Transfer Protocol hai</li><li>8000 woh port hai jis par service sunegi</li></ul>
-<h3>Step 2 - Kali-1 se scan karo</h3><div class="cmd"><code>nmap -sV -p 8000 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>-p Nmap mein port ka matlab hai, har tool ke option alag hotay hain</li><li>Result mein Python ka version nazar aya</li><li>Version dikhana information disclosure hai, attacker ko kamzori dhoondhne mein madad milti hai</li></ul>
-<h3>Step 3 - Service se data mango</h3><div class="cmd"><code>curl http://192.168.20.128:8000</code><button type="button">Copy</button></div>
-<ul><li>curl ka full naam Client URL hai, ye browser ke baghair web se data mangta hai</li><li>Address ke baad colon 8000 port batata hai</li><li>Jawab mein Kali-2 ke home folder ki poori list aa gayi</li><li>Isay directory listing kehte hain, ye ek mashhoor kamzori hai</li><li>Web service kabhi home folder se mat chalao, hamesha alag khali folder rakho aur authentication lagao</li></ul>
-<h3>Step 4 - Service band karo</h3>
-<p>Kali-2 par Ctrl+C dabao, service band ho jayegi. Phir dobara scan karke tasdeeq karo ke port closed hai. Kaam khatam honay par service band karna bhi defense ka hissa hai.</p></article></section>
 
-<section class="panel" id="password"><article class="article"><h2>Password Attacks</h2>
-<p><strong>Maqsad.</strong> Dekhna hai ke default password kitna khatarnak hai, aur dictionary attack, brute force aur password spraying mein farq kya hai.</p>
-<h3>Step 1 - Password list banao</h3><div class="cmd"><code>echo -e "admin
-password
-123456
-kali
-letmein" > pass.txt</code><button type="button">Copy</button></div>
-<ul><li>echo text screen par likhta hai</li><li>-e escape character on karta hai</li><li>
- ka matlab hai nayi line, har password alag line par ayega</li><li>&gt; ka nishan output ko file mein bhej deta hai</li><li>pass.txt woh file hai jis mein list save hogi</li></ul>
-<h3>Step 2 - Hydra chalao</h3><div class="cmd"><code>hydra -l kali -P pass.txt ssh://192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>Hydra baar baar login try karne wala tool hai</li><li>-l chhota L hai, is ka matlab hai login username</li><li>Capital P ka matlab hai password file, chhota p ek hi password ke liye hota hai</li><li>ssh:// batata hai kis protocol par hamla hai, us ke baad target ka address hai</li><li>Result mein default password mil gaya, yehi sab se bari kamzori hai</li></ul>
-<h3>Step 3 - Teen hamlo ka farq</h3>
-<ul><li>Dictionary attack tayyar list se password try karta hai</li><li>Brute force har mumkin combination try karta hai, waqt zyada lagta hai lekin chhota password pakra jata hai</li><li>Password spraying ek aam password bohat se username par try karta hai taake account lock na ho</li></ul>
-<h3>Step 4 - Defense</h3>
-<ul><li>Default password pehle din badlo</li><li>Lamba aur ajeeb passphrase rakho jo kisi list mein na ho</li><li>SSH key login lagao aur password login band kar do</li><li>Baar baar ghalat try par account lock lagao</li><li>Jahan mumkin ho MFA lagao</li></ul></article></section>
 
-<section class="panel" id="netcat"><article class="article"><h2>Netcat, Payload and Banner Grabbing</h2>
-<p><strong>Maqsad.</strong> Payload woh asal data hai jo packet ke andar jata hai. Header par address aur port hota hai, payload mein asal pegham hota hai. Nmap scan karta hai, netcat ek connection bana kar baat karta hai.</p>
-<h3>Step 1 - Kali-2 par listener chalao</h3><div class="cmd"><code>nc -lvnp 4444</code><button type="button">Copy</button></div>
-<ul><li>nc netcat ka chhota naam hai</li><li>-l chhota L hai, is ka matlab hai listen, suno</li><li>-v verbose hai, jo ho raha hai screen par dikhao</li><li>-n numeric only hai, naam ko address mein badalne ki koshish mat karo</li><li>-p port hai, 4444 woh port hai jis par sunna hai</li><li>1024 se upar wale port par sudo nahi chahiye</li></ul>
-<h3>Step 2 - Kali-1 se connect karo</h3><div class="cmd"><code>nc -vn 192.168.20.128 4444</code><button type="button">Copy</button></div>
-<ul><li>Connection ban jaye to jo type karoge woh payload ban kar doosri taraf jayega</li><li>Ye plain text hai, koi encryption nahi, beech mein koi bhi parh sakta hai</li><li>Wireshark mein tcp.port == 4444 filter lagao to packet ke andar apna likha hua lafz nazar ayega</li></ul>
-<h3>Step 3 - Banner grabbing</h3><div class="cmd"><code>nc -vn 192.168.20.128 22</code><button type="button">Copy</button></div>
-<ul><li>SSH service khud apna naam aur version bhejti hai, isay banner kehte hain</li><li>Victim par netcat chalana zaroori nahi, service khud jawab deti hai</li><li>Aam port yaad rakho, 22 SSH, 21 FTP, 25 SMTP, 80 HTTP, 443 HTTPS</li><li>Service ghair aam port par bhi chal sakti hai, jaise SSH 2222 par, lekin Nmap usay dhoondh leta hai aur banner bata deta hai ye SSH hai</li><li>Port badalna asal hifazat nahi, asal hifazat mazboot password, key login aur lockout hai</li></ul>
-<h3>Step 4 - Bind shell aur reverse shell</h3>
-<ul><li>Bind shell mein netcat victim par sunta hai aur attacker connect karta hai, firewall aksar andar anay wala connection rok deta hai</li><li>Reverse shell mein netcat attacker par sunta hai aur victim par chala payload khud wapas connect karta hai, bahar janay wala connection aksar allow hota hai</li><li>Listener ka faida yehi hai, payload wapas call karta hai aur shell usi connection se mil jata hai</li></ul></article></section>
 
-<section class="panel" id="next"><article class="article"><h2>Next Steps</h2>
-<p>Practice isi tartib se aage barhegi, har step pehle wale par khara hoga.</p>
-<ul><li>Vulnerability analysis, service version se kamzori dhoondhna</li><li>Netcat se browser ke baghair manual HTTP request bhejna</li><li>Apni lab ke andar reverse shell ki practice</li><li>Netcat ke baad Scapy se apna packet khud banana</li><li>Defense, router ACL aur firewall policy laga kar dobara scan karna aur logs dekhna</li><li>Aakhir mein FortiGate policy aur us ke logs</li></ul></article></section>
 </main>
 
 <footer>Kali Lab - updated as practice moves forward</footer>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 <button id="toTop" title="Back to top">&#8593;</button>
 </body>
 </html>
