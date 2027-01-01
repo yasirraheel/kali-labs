@@ -63,3 +63,7 @@ code{font-size:15px}
 
 .brand{text-decoration:none;color:#fff;cursor:pointer;transition:opacity .25s ease}
 .brand:hover{opacity:.85}
+a.brand{color:#fff;text-decoration:none}
+a.brand:visited{color:#fff}
+a.brand span{text-decoration:none}
+a.brand:hover{color:#FFCB9A;cursor:pointer}
