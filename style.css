@@ -60,3 +60,6 @@ p,li{font-size:16px}
 .card h2{font-size:22px}
 .tabs button{font-size:15px}
 code{font-size:15px}
+
+.brand{text-decoration:none;color:#fff;cursor:pointer;transition:opacity .25s ease}
+.brand:hover{opacity:.85}
