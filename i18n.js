@@ -2,7 +2,7 @@ var I18N={"--open sirf khulay port dikhata hai": "--open shows only open ports",
 
 function setLang(lang){
   localStorage.setItem('kali-lang',lang);
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang)});
+  var sel=document.querySelector('.lang-select'); if(sel) sel.value=lang;
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function(n){
@@ -13,5 +13,5 @@ function setLang(lang){
     else n.nodeValue=n._orig;
   });
 }
-document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+var sel=document.querySelector('.lang-select'); if(sel) sel.addEventListener('change',function(){setLang(sel.value)});
 setLang(localStorage.getItem('kali-lang')||'ur');
