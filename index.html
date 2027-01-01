@@ -23,17 +23,20 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#D1E8E2;color:#2
 main{width:100%;padding:28px 6vw 56px}
 .panel{display:none}
 .panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(44,53,49,.12);min-width:0}
 .card h2{margin:0 0 6px;color:#116466;font-size:22px}
 .tag{display:inline-block;background:#D9B08C;color:#2C3531;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:bold;margin-bottom:10px}
 .tag.next{background:#FFCB9A}
-code{display:block;background:#2C3531;color:#D1E8E2;border-radius:8px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap;font-size:15px}
+.cmd{position:relative;background:#2C3531;border-radius:8px;padding:12px 84px 12px 14px;margin:12px 0}
+.cmd code{display:block;color:#D1E8E2;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.cmd button{position:absolute;top:8px;right:8px;background:#FFCB9A;color:#2C3531;border:0;border-radius:16px;padding:5px 14px;font-weight:bold;cursor:pointer;font-size:13px}
 ul{margin:8px 0;padding-left:22px;line-height:1.6}
 li{margin:4px 0;overflow-wrap:break-word}
 .seq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .seq span{background:#116466;color:#fff;border-radius:20px;padding:7px 16px;font-size:14px}
 footer{text-align:center;color:#116466;padding:22px;font-size:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
 @media(max-width:480px){.hero{padding:36px 20px 30px}.hero h1{font-size:36px}.tabs,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -70,18 +73,18 @@ footer{text-align:center;color:#116466;padding:22px;font-size:14px}
 <div class="grid">
 <div class="card"><h2>Basic Scan</h2><span class="tag">Done</span>
 <p>Nmap means Network Mapper. It scans many ports at once and reports open ports, services and versions.</p>
-<code>nmap 192.168.20.128</code>
+<div class="cmd"><code>nmap 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>Result: 22/tcp open ssh, 999 closed ports</li><li>Closed means host refused. Filtered means no reply, firewall dropping</li></ul></div>
 <div class="card"><h2>Service Version</h2><span class="tag">Done</span>
-<code>nmap -sV 192.168.20.128</code>
+<div class="cmd"><code>nmap -sV 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>-s means scan type, capital V means Version</li><li>Small v means verbose, different option</li><li>Result: OpenSSH 10.6p2 Debian, protocol 2.0</li></ul></div>
 <div class="card"><h2>OS Detection</h2><span class="tag">Done</span>
-<code>sudo nmap -O 192.168.20.128</code>
+<div class="cmd"><code>sudo nmap -O 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>sudo means Super User Do, admin power</li><li>Capital O means Operating System detection</li><li>OS fingerprinting is not always exact</li></ul></div>
 <div class="card"><h2>Live Results and Decoy</h2><span class="tag">Done</span>
-<code>nmap -v --open --top-ports 500 192.168.20.128</code>
+<div class="cmd"><code>nmap -v --open --top-ports 500 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>-v verbose, results shown as they are found</li><li>--open shows only open ports</li><li>--top-ports 500 checks the 500 most common ports first</li></ul>
-<code>nmap -D 192.168.20.50,192.168.20.51,ME 192.168.20.128</code>
+<div class="cmd"><code>nmap -D 192.168.20.50,192.168.20.51,ME 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>Capital D means Decoy, fake source addresses with the real one</li><li>ME means my real address hidden among decoys</li><li>Defender catches it through logs, MAC address, timing and TTL correlation</li></ul></div>
 </div>
 </section>
@@ -89,12 +92,12 @@ footer{text-align:center;color:#116466;padding:22px;font-size:14px}
 <section class="panel" id="web">
 <div class="grid">
 <div class="card"><h2>Python Web Service</h2><span class="tag">Done</span>
-<code>python3 -m http.server 8000</code>
+<div class="cmd"><code>python3 -m http.server 8000</code><button type="button">Copy</button></div>
 <ul><li>Run on Kali-2. -m means module, http.server is the module name, 8000 is the port</li><li>HTTP means HyperText Transfer Protocol</li></ul></div>
 <div class="card"><h2>Scan and Directory Listing</h2><span class="tag">Done</span>
-<code>nmap -sV -p 8000 192.168.20.128</code>
+<div class="cmd"><code>nmap -sV -p 8000 192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>-p means port in Nmap</li><li>Result showed Python version. That is information disclosure</li></ul>
-<code>curl http://192.168.20.128:8000</code>
+<div class="cmd"><code>curl http://192.168.20.128:8000</code><button type="button">Copy</button></div>
 <ul><li>curl means Client URL</li><li>Directory listing exposed the home folder. Never run a web service from the home folder</li></ul></div>
 </div>
 </section>
@@ -102,7 +105,7 @@ footer{text-align:center;color:#116466;padding:22px;font-size:14px}
 <section class="panel" id="password">
 <div class="grid">
 <div class="card"><h2>Hydra Dictionary Attack</h2><span class="tag">Done</span>
-<code>hydra -l kali -P pass.txt ssh://192.168.20.128</code>
+<div class="cmd"><code>hydra -l kali -P pass.txt ssh://192.168.20.128</code><button type="button">Copy</button></div>
 <ul><li>-l small L means login username</li><li>Capital P means password file, small p means one password</li><li>Default credentials were found</li></ul></div>
 <div class="card"><h2>Attack Types and Defense</h2><span class="tag">Done</span>
 <ul><li>Dictionary attack tries passwords from a prepared list</li><li>Brute force tries every combination</li><li>Password spraying tries one common password against many usernames</li><li>Defense: strong passphrase, SSH key login, lockout, MFA</li></ul></div>
@@ -113,12 +116,12 @@ footer{text-align:center;color:#116466;padding:22px;font-size:14px}
 <div class="grid">
 <div class="card"><h2>Payload and Listener</h2><span class="tag">Done</span>
 <p>Payload is the real data inside a packet. Header carries address and port, payload carries the message. Netcat sends and receives data on one connection. Nmap scans, netcat talks.</p>
-<code>nc -lvnp 4444</code>
+<div class="cmd"><code>nc -lvnp 4444</code><button type="button">Copy</button></div>
 <ul><li>Run on Kali-2, the listening side</li><li>nc is netcat, -l small L listen, -v verbose, -n numeric only, -p port</li><li>4444 is above 1024, so no sudo needed</li></ul></div>
 <div class="card"><h2>Connect and Banner Grabbing</h2><span class="tag">Done</span>
-<code>nc -vn 192.168.20.128 4444</code>
+<div class="cmd"><code>nc -vn 192.168.20.128 4444</code><button type="button">Copy</button></div>
 <ul><li>Run on Kali-1, the connecting side</li><li>Typed text travels as payload, plain text, no encryption</li><li>Wireshark filter tcp.port == 4444 shows the payload inside the packet</li></ul>
-<code>nc -vn 192.168.20.128 22</code>
+<div class="cmd"><code>nc -vn 192.168.20.128 22</code><button type="button">Copy</button></div>
 <ul><li>Banner grabbing. The SSH service itself sends its name and version</li><li>Victim does not need netcat running for banner grabbing</li><li>Common ports: 22 SSH, 21 FTP, 25 SMTP, 80 HTTP, 443 HTTPS</li><li>Services can run on non-standard ports, for example SSH on 2222. Nmap finds them</li></ul></div>
 <div class="card"><h2>Bind Shell vs Reverse Shell</h2><span class="tag">Done</span>
 <ul><li>Bind shell: netcat listens on victim, attacker connects. Firewall often blocks incoming</li><li>Reverse shell: netcat listens on attacker, payload on victim connects back. Outgoing is often allowed</li><li>Listener benefit: payload calls back, shell and files come through that connection</li></ul></div>
@@ -141,6 +144,12 @@ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove
 document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
 b.classList.add('active');
 document.getElementById(b.dataset.tab).classList.add('active');
+});
+});
+document.querySelectorAll('.cmd button').forEach(function(b){
+b.addEventListener('click',function(){
+var t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)});
 });
 });
 </script>
