@@ -73,3 +73,8 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .article h3{color:#2C3531;font-size:20px;margin:26px 0 8px;border-left:5px solid #D9B08C;padding-left:12px}
 .article p{margin:8px 0}
 .article a{color:#116466;font-weight:bold}
+
+.tabs button{border-radius:8px}
+.hero .chips span{border-radius:8px}
+.seq span{border-radius:8px}
+.cmd button{border-radius:6px}
