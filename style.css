@@ -94,3 +94,9 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 
 .open-link{color:#116466;font-weight:bold;text-decoration:none}
 .open-link:hover{color:#2C3531;text-decoration:underline}
+
+.topnote-link{color:#FFCB9A;text-decoration:none;font-weight:bold;border:1px solid #D9B08C;border-radius:8px;padding:7px 16px;transition:all .25s ease}
+.topnote-link:hover{background:#116466;color:#fff}
+.breadcrumb{margin:0 0 16px}
+.breadcrumb a{color:#116466;font-weight:bold;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
