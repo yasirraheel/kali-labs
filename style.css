@@ -91,3 +91,6 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .site-footer p{margin:8px 0}
 .footer-bottom{border-top:1px solid #116466;padding:18px 0;text-align:center;color:#D9B08C;font-size:14px}
 @media(max-width:820px){.footer-grid{grid-template-columns:1fr}}
+
+.open-link{color:#116466;font-weight:bold;text-decoration:none}
+.open-link:hover{color:#2C3531;text-decoration:underline}
