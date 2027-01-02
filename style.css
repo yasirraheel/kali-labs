@@ -148,3 +148,5 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .step{border:2px solid #116466;border-radius:14px;padding:22px;margin:28px 0;background:#fff}
 .step h2{margin-top:0;color:#116466}
 .stepno{display:block;border:3px solid #116466;border-radius:10px;padding:12px 20px;font-weight:800;font-size:30px;color:#fff;background:#116466;margin-bottom:16px;text-align:left}
+.tabs a{border:2px solid #116466;background:#fff;color:#116466;border-radius:24px;padding:9px 20px;font-size:15px;font-weight:bold;text-decoration:none}
+.tabs a:hover{background:#116466;color:#fff}
