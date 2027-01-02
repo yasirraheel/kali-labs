@@ -212,3 +212,4 @@ html,body{overflow-x:hidden}
  .hero .kicker{letter-spacing:2px}
  .cards{grid-template-columns:1fr}
 }
+.pkgcard{border:2px solid #116466;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.pkgcard h3{margin:0 0 12px;color:#116466}.pkggrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pkggrid label{margin:0}@media(max-width:640px){.pkggrid{grid-template-columns:1fr}}
