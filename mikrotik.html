@@ -37,6 +37,25 @@
 <div class="cmd"><code>ip address print</code><button type="button">Copy</button></div>
 <div class="cmd"><code>ping 8.8.8.8 count=3</code><button type="button">Copy</button></div>
 <ul><li>ether1 par R aa gaya, running</li><li>DHCP se address mila 192.168.197.134/24</li><li>Ping 8.8.8.8, 3 bheje, 3 mile, packet loss 0 percent</li><li>WAN portion mukammal hai. Agla portion LAN adapter add karna aur WinBox se login karna hai</li></ul>
+<h3>Asal hardware par setup - client ke MikroTik router par</h3>
+<p><strong>Note.</strong> Upar wala DHCP aur NAT service wala masla sirf VMware lab ka tha. Asal jagah par MikroTik ka hardware router hoga, wahan ye masla nahi hoga. Wahan tartib ye hogi:</p>
+<ul>
+<li>Pehla login WinBox se hoga. Laptop ko seedha MikroTik ke kisi LAN port se cable lagao, WinBox kholo, Neighbors tab mein router MAC address ke sath nazar ayega, us par click karke login karo. Pehle address ki zaroorat nahi, MAC par login ho jata hai</li>
+<li>Login admin, password khali. Foran naya mazboot password set karo</li>
+<li>ether1 WAN hoga. Uplink provider jo public address dega, /29 ya /28 pool se, woh static lagana hoga, DHCP nahi hoga. Sath gateway aur DNS bhi provider dega</li>
+<li>ether2 LAN hoga, users ki taraf. Is par apna private address lagega, masalan 192.168.88.1/24 ya jo plan ho</li>
+<li>Phir NAT masquerade lagega taake private address walay users public address se internet jayen</li>
+<li>Us ke baad PPPoE server, pool, profile, phir RADIUS server se jorna</li>
+<li>Firewall mein WAN se router ki management band karni hai, WinBox sirf LAN se khulay</li>
+<li>Har bari tabdeeli se pehle backup lena hai</li>
+</ul>
+<div class="cmd"><code>ip address add address=<public-address>/29 interface=ether1</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip route add gateway=<provider-gateway></code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip dns set servers=8.8.8.8,1.1.1.1</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip address add address=192.168.88.1/24 interface=ether2</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</code><button type="button">Copy</button></div>
+<div class="cmd"><code>system backup save name=before-change</code><button type="button">Copy</button></div>
+<p>Lab mein jo seekha, wohi command asal router par chalegi. Farq sirf itna hai ke lab mein WAN address DHCP se aya, asal par static lagega, aur lab mein console tha, asal par WinBox hoga.</p>
 </article></main>
 <footer class="site-footer">
 <div class="footer-grid">
