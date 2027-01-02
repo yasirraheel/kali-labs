@@ -1,84 +1,34 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MikroTik ISP Config Generator - Kali Lab</title><link rel="stylesheet" href="style.css?v=32"></head>
-<body>
-<div class="topbar"><a class="brand" href="./"><span class="mark">KL</span><span>Kali Lab</span></a><select class="lang-select" aria-label="Language"><option value="ur">Urdu</option><option value="en">English</option></select><a class="topnote-link" href="security-plus.html">Security+ Blueprint</a></div>
-<main>
-<h2>MikroTik ISP Config Generator</h2>
-<p><span data-ur="Form bharo, neeche .rsc configuration file ban jayegi. File router ke Files mein upload karke import karo. Pehle lab mein test karo." data-en="Fill the form, the .rsc configuration file is generated below. Upload it in router Files and import. Test in lab first.">Form bharo, neeche .rsc configuration file ban jayegi. File router ke Files mein upload karke import karo. Pehle lab mein test karo.</span></p>
-<div class="step"><span class="stepno">Router</span>
-<label>Router name <input id="name" value="Mianwali-Core"></label>
-<label>Admin password <input id="adminpass" value=""></label>
-</div>
-<div class="step"><span class="stepno">WAN - Provider</span>
-<label>WAN port <input id="wanport" value="ether1"></label>
-<label>WAN type <select id="wantype"><option value="dhcp">DHCP</option><option value="static">Static public address</option></select></label>
-<label>Public address / mask <input id="wanip" value="203.0.113.2/29"></label>
-<label>Provider gateway <input id="wangw" value="203.0.113.1"></label>
-</div>
-<div class="step"><span class="stepno">Zones - Users</span>
-<label>Zone A port <input id="zap" value="ether2"></label>
-<label>Zone A gateway <input id="zagw" value="192.168.88.1/24"></label>
-<label>Zone A pool <input id="zapool" value="10.10.0.2-10.10.0.254"></label>
-<label>Zone B on <select id="zbon"><option value="no">No</option><option value="yes">Yes</option></select></label>
-<label>Zone B port <input id="zbp" value="ether4"></label>
-<label>Zone B gateway <input id="zbgw" value="192.168.89.1/24"></label>
-<label>Zone B pool <input id="zbpool" value="10.10.1.2-10.10.1.254"></label>
-</div>
-<div class="step"><span class="stepno">Package</span>
-<label>Package name <input id="pkg" value="pppoe-profile"></label>
-<label>Upload / Download <input id="rate" value="10M/10M"></label>
-<label>DNS <input id="dns" value="8.8.8.8"></label>
-</div>
-<div class="step"><span class="stepno">Management</span>
-<label>Management port <input id="mgmtp" value="ether3"></label>
-<label>Management address <input id="mgmtip" value="192.168.99.1/24"></label>
-</div>
-<div class="step"><span class="stepno">RADIUS</span>
-<label>RADIUS on <select id="radon"><option value="yes">Yes</option><option value="no">No</option></select></label>
-<label>RADIUS server address <input id="radip" value="127.0.0.1"></label>
-<label>Shared secret <input id="radsecret" value="radius123"></label>
-</div>
-<div class="step"><span class="stepno">Firewall</span>
-<label>WAN se management band <select id="fw"><option value="yes">Yes</option><option value="no">No, lab login WAN se hai</option></select></label>
-</div>
-<p><button id="gen" type="button">Generate .rsc</button> <button id="dl" type="button">Download .rsc</button> <button id="copy" type="button">Copy</button></p>
-<textarea id="out" rows="28" style="width:100%;font-family:monospace;font-size:15px"></textarea>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MikroTik ISP Wizard - Kali Lab</title><link rel="stylesheet" href="style.css?v=33"></head><body>
+<div class="topbar"><a class="brand" href="./"><span class="mark">KL</span><span>Kali Lab</span></a><select class="lang-select"><option value="ur">Urdu</option><option value="en">English</option></select><a class="topnote-link" href="security-plus.html">Security+ Blueprint</a></div>
+<main><h2>MikroTik ISP Config Wizard</h2><div class="progress"><div id="bar"></div></div>
+<section class="wiz" data-step="0"><span class="stepno">Step 1 / 8 - Router</span><p><span data-ur="Router ka naam aur admin password" data-en="Router name and admin password">Router ka naam aur admin password</span></p><label>Router name<input id="name" value="Mianwali-Core"></label><p class="hint"><span data-ur="Naam WinBox title mein nazar aata hai, pehchan asan hoti hai." data-en="Name shows in WinBox title, easy identification.">Naam WinBox title mein nazar aata hai, pehchan asan hoti hai.</span></p><label>Admin password<input id="adminpass" value=""></label><p class="hint"><span data-ur="Khali chhoro to password nahi badlega. Mazboot password rakho, WAN se login band rakho." data-en="Leave empty to keep password. Use strong password, keep WAN login closed.">Khali chhoro to password nahi badlega. Mazboot password rakho, WAN se login band rakho.</span></p></section><section class="wiz" data-step="1"><span class="stepno">Step 2 / 8 - WAN Provider</span><p><span data-ur="Provider se internet kis port par aur kis tareeqay se aayega" data-en="Which port and method provider internet arrives">Provider se internet kis port par aur kis tareeqay se aayega</span></p><label>WAN port<input id="wanport" value="ether1"></label><p class="hint"><span data-ur="Provider cable ya SFP fiber isi port mein. SFP ho to sfp-sfpplus1 likho." data-en="Provider cable or SFP fiber in this port. For SFP write sfp-sfpplus1.">Provider cable ya SFP fiber isi port mein. SFP ho to sfp-sfpplus1 likho.</span></p><label>WAN type: dhcp ya static<input id="wantype" value="dhcp"></label><p class="hint"><span data-ur="DHCP lab aur chhote setup ke liye. Static public address asal ISP ke liye, apne server aur NAT ke liye behtar." data-en="DHCP for lab and small setup. Static public address for real ISP, better for servers and NAT.">DHCP lab aur chhote setup ke liye. Static public address asal ISP ke liye, apne server aur NAT ke liye behtar.</span></p><label>Public address / mask<input id="wanip" value="203.0.113.2/29"></label><p class="hint"><span data-ur="Sirf static par. /29 mein 5 usable, /28 mein 13 usable address." data-en="Static only. /29 gives 5 usable, /28 gives 13 usable addresses.">Sirf static par. /29 mein 5 usable, /28 mein 13 usable address.</span></p><label>Provider gateway<input id="wangw" value="203.0.113.1"></label><p class="hint"><span data-ur="Sirf static par. Ghalat gateway ho to internet nahi chalega." data-en="Static only. Wrong gateway means no internet.">Sirf static par. Ghalat gateway ho to internet nahi chalega.</span></p></section><section class="wiz" data-step="2"><span class="stepno">Step 3 / 8 - Zones</span><p><span data-ur="Har ilaqa alag zone, alag port, alag pool" data-en="Every area separate zone, port and pool">Har ilaqa alag zone, alag port, alag pool</span></p><label>Zone A port<input id="zap" value="ether2"></label><p class="hint"><span data-ur="Zone A OLT ya switch isi port mein." data-en="Zone A OLT or switch in this port.">Zone A OLT ya switch isi port mein.</span></p><label>Zone A gateway<input id="zagw" value="192.168.88.1/24"></label><p class="hint"><span data-ur="Users ka gateway address." data-en="Users gateway address.">Users ka gateway address.</span></p><label>Zone A pool<input id="zapool" value="10.10.0.2-10.10.0.254"></label><p class="hint"><span data-ur="253 user. Zyada chahiye to /22 pool, 1021 user." data-en="253 users. For more use /22 pool, 1021 users.">253 user. Zyada chahiye to /22 pool, 1021 user.</span></p><label>Zone B: yes ya no<input id="zbon" value="no"></label><p class="hint"><span data-ur="Doosra ilaqa ho to yes. Skip kar sakte ho." data-en="Yes for second area. Skippable.">Doosra ilaqa ho to yes. Skip kar sakte ho.</span></p><label>Zone B port<input id="zbp" value="ether4"></label><p class="hint"><span data-ur="Zone B OLT ya switch." data-en="Zone B OLT or switch.">Zone B OLT ya switch.</span></p><label>Zone B gateway<input id="zbgw" value="192.168.89.1/24"></label><p class="hint"><span data-ur="Zone B users ka gateway." data-en="Zone B users gateway.">Zone B users ka gateway.</span></p><label>Zone B pool<input id="zbpool" value="10.10.1.2-10.10.1.254"></label><p class="hint"><span data-ur="Zone B ke 253 user, Zone A se alag." data-en="253 Zone B users, separate from Zone A.">Zone B ke 253 user, Zone A se alag.</span></p></section><section class="wiz" data-step="3"><span class="stepno">Step 4 / 8 - Package</span><p><span data-ur="Speed package, profile" data-en="Speed package, profile">Speed package, profile</span></p><label>Package name<input id="pkg" value="pppoe-profile"></label><p class="hint"><span data-ur="Har package ke liye alag profile banta hai." data-en="Separate profile per package.">Har package ke liye alag profile banta hai.</span></p><label>Upload / Download<input id="rate" value="10M/10M"></label><p class="hint"><span data-ur="Pehla upload, doosra download." data-en="First upload, second download.">Pehla upload, doosra download.</span></p><label>DNS server<input id="dns" value="8.8.8.8"></label><p class="hint"><span data-ur="User ko ye DNS milega." data-en="User receives this DNS.">User ko ye DNS milega.</span></p></section><section class="wiz" data-step="4"><span class="stepno">Step 5 / 8 - Management</span><p><span data-ur="Sirf apna login, user kabhi nahi" data-en="Only your login, never users">Sirf apna login, user kabhi nahi</span></p><label>Management port<input id="mgmtp" value="ether3"></label><p class="hint"><span data-ur="Laptop cable sirf isi port mein." data-en="Laptop cable only in this port.">Laptop cable sirf isi port mein.</span></p><label>Management address<input id="mgmtip" value="192.168.99.1/24"></label><p class="hint"><span data-ur="WinBox sirf yahan se." data-en="WinBox only from here.">WinBox sirf yahan se.</span></p></section><section class="wiz" data-step="5"><span class="stepno">Step 6 / 8 - RADIUS</span><p><span data-ur="User account, package aur validity ka central system" data-en="Central system for accounts, packages and validity">User account, package aur validity ka central system</span></p><label>RADIUS: yes ya no<input id="radon" value="yes"></label><p class="hint"><span data-ur="No karo to local Secret user chalenge, chhote test ke liye theek. Yes asal ISP ke liye." data-en="No means local Secret users, fine for small test. Yes for real ISP.">No karo to local Secret user chalenge, chhote test ke liye theek. Yes asal ISP ke liye.</span></p><label>RADIUS server address<input id="radip" value="127.0.0.1"></label><p class="hint"><span data-ur="127.0.0.1 matlab User Manager isi router mein. Alag billing server ho to us ka address." data-en="127.0.0.1 means User Manager inside this router. External billing server address otherwise.">127.0.0.1 matlab User Manager isi router mein. Alag billing server ho to us ka address.</span></p><label>Shared secret<input id="radsecret" value="radius123"></label><p class="hint"><span data-ur="Dono taraf ek hona lazmi hai. Mazboot secret rakho." data-en="Must match both sides. Use a strong secret.">Dono taraf ek hona lazmi hai. Mazboot secret rakho.</span></p></section><section class="wiz" data-step="6"><span class="stepno">Step 7 / 8 - Firewall</span><p><span data-ur="WAN se router ki hifazat" data-en="Protect router from WAN">WAN se router ki hifazat</span></p><label>WAN management band: yes ya no<input id="fw" value="yes"></label><p class="hint"><span data-ur="Yes asal hardware par. No sirf lab mein jahan login WAN se hai, warna apna login band ho jayega." data-en="Yes on real hardware. No only in lab where login is via WAN, otherwise you lock yourself out.">Yes asal hardware par. No sirf lab mein jahan login WAN se hai, warna apna login band ho jayega.</span></p><label>NTP time server<input id="ntp" value="pool.ntp.org"></label><p class="hint"><span data-ur="Sahi time logs aur billing ke liye zaroori hai. Skip kar sakte ho." data-en="Correct time matters for logs and billing. Skippable.">Sahi time logs aur billing ke liye zaroori hai. Skip kar sakte ho.</span></p></section><section class="wiz" data-step="7"><span class="stepno">Final - Generate</span>
+<p><span data-ur="File banao, router ke Files mein upload karo, New Terminal mein import isp-template.rsc chalao. Pehle lab mein test karo, Safe Mode on rakho." data-en="Generate the file, upload it in router Files, run import isp-template.rsc in New Terminal. Test in lab first, keep Safe Mode on.">File banao, router ke Files mein upload karo, New Terminal mein import isp-template.rsc chalao. Pehle lab mein test karo, Safe Mode on rakho.</span></p>
+<p><button id="dl" type="button">Download .rsc</button> <button id="copy" type="button">Copy</button></p>
+<textarea id="out" rows="30" style="width:100%;font-family:monospace;font-size:15px"></textarea></section>
+<p class="wiznav"><button id="back" type="button">Back</button> <button id="skip" type="button">Skip</button> <button id="next" type="button">Next</button></p>
 </main>
 <script>
+var cur=0,total=8;
 function v(id){return document.getElementById(id).value.trim()}
-function generate(){
- var L=[];
- L.push('# MikroTik ISP template - test in lab first, Safe Mode on');
- L.push('/system identity set name="'+v('name')+'"');
- if(v('adminpass')) L.push('/user set admin password="'+v('adminpass')+'"');
- if(v('wantype')==='dhcp'){L.push('/ip dhcp-client add interface='+v('wanport')+' disabled=no');}
- else{L.push('/ip address add address='+v('wanip')+' interface='+v('wanport'));L.push('/ip route add dst-address=0.0.0.0/0 gateway='+v('wangw'));}
- L.push('/ip address add address='+v('zagw')+' interface='+v('zap'));
- L.push('/ip pool add name=pppoe-pool-a ranges='+v('zapool'));
- if(v('zbon')==='yes'){L.push('/ip address add address='+v('zbgw')+' interface='+v('zbp'));L.push('/ip pool add name=pppoe-pool-b ranges='+v('zbpool'));}
- L.push('/ip address add address='+v('mgmtip')+' interface='+v('mgmtp'));
- L.push('/ip firewall nat add chain=srcnat out-interface='+v('wanport')+' action=masquerade');
- var local=v('zagw').split('/')[0];
- L.push('/ppp profile add name='+v('pkg')+' local-address='+local+' remote-address=pppoe-pool-a dns-server='+v('dns')+' rate-limit='+v('rate'));
- L.push('/interface pppoe-server server add service-name=ISP-PPPoE interface='+v('zap')+' default-profile='+v('pkg')+' disabled=no');
- if(v('zbon')==='yes')L.push('/interface pppoe-server server add service-name=ISP-PPPoE-B interface='+v('zbp')+' default-profile='+v('pkg')+' disabled=no');
- if(v('radon')==='yes'){
-   L.push('/radius add service=ppp address='+v('radip')+' secret="'+v('radsecret')+'"');
-   L.push('/ppp aaa set use-radius=yes accounting=yes');
-   if(v('radip')==='127.0.0.1'){L.push('/user-manager set enabled=yes');L.push('/user-manager router add name="'+v('name')+'" address=127.0.0.1 shared-secret="'+v('radsecret')+'"');}
- }
- if(v('fw')==='yes'){
-   L.push('/ip firewall filter add chain=input connection-state=established,related action=accept');
-   L.push('/ip firewall filter add chain=input in-interface='+v('wanport')+' action=drop');
- }
- document.getElementById('out').value=L.join('\n');
-}
-document.getElementById('gen').onclick=generate;
-document.querySelectorAll('input,select').forEach(function(e){e.oninput=generate});
+function show(){document.querySelectorAll('.wiz').forEach(function(s){s.style.display=(+s.dataset.step===cur)?'block':'none'});document.getElementById('bar').style.width=((cur+1)/total*100)+'%';document.getElementById('back').disabled=cur===0;document.getElementById('next').textContent=cur===total-1?'Done':'Next';if(cur===total-1)generate();}
+function generate(){var L=['# MikroTik ISP template - test in lab first, Safe Mode on'];
+L.push('/system identity set name="'+v('name')+'"');if(v('adminpass'))L.push('/user set admin password="'+v('adminpass')+'"');
+if(v('wantype')==='dhcp')L.push('/ip dhcp-client add interface='+v('wanport')+' disabled=no');else{L.push('/ip address add address='+v('wanip')+' interface='+v('wanport'));L.push('/ip route add dst-address=0.0.0.0/0 gateway='+v('wangw'));}
+L.push('/ip address add address='+v('zagw')+' interface='+v('zap'));L.push('/ip pool add name=pppoe-pool-a ranges='+v('zapool'));
+if(v('zbon')==='yes'){L.push('/ip address add address='+v('zbgw')+' interface='+v('zbp'));L.push('/ip pool add name=pppoe-pool-b ranges='+v('zbpool'));}
+L.push('/ip address add address='+v('mgmtip')+' interface='+v('mgmtp'));
+L.push('/ip firewall nat add chain=srcnat out-interface='+v('wanport')+' action=masquerade');
+L.push('/ppp profile add name='+v('pkg')+' local-address='+v('zagw').split('/')[0]+' remote-address=pppoe-pool-a dns-server='+v('dns')+' rate-limit='+v('rate'));
+L.push('/interface pppoe-server server add service-name=ISP-PPPoE interface='+v('zap')+' default-profile='+v('pkg')+' disabled=no');
+if(v('zbon')==='yes')L.push('/interface pppoe-server server add service-name=ISP-PPPoE-B interface='+v('zbp')+' default-profile='+v('pkg')+' disabled=no');
+if(v('radon')==='yes'){L.push('/radius add service=ppp address='+v('radip')+' secret="'+v('radsecret')+'"');L.push('/ppp aaa set use-radius=yes accounting=yes');if(v('radip')==='127.0.0.1'){L.push('/user-manager set enabled=yes');L.push('/user-manager router add name="'+v('name')+'" address=127.0.0.1 shared-secret="'+v('radsecret')+'"');}}
+if(v('fw')==='yes'){L.push('/ip firewall filter add chain=input connection-state=established,related action=accept');L.push('/ip firewall filter add chain=input in-interface='+v('wanport')+' action=drop');}
+if(v('ntp'))L.push('/system ntp client set enabled=yes servers='+v('ntp'));
+document.getElementById('out').value=L.join('\n');}
+document.getElementById('next').onclick=function(){if(cur<total-1)cur++;show()};
+document.getElementById('skip').onclick=function(){if(cur<total-1)cur++;show()};
+document.getElementById('back').onclick=function(){if(cur>0)cur--;show()};
 document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(document.getElementById('out').value)};
-document.getElementById('dl').onclick=function(){var b=new Blob([document.getElementById('out').value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='isp-template.rsc';a.click()};
-generate();
-</script>
-<script src="i18n.js?v=12"></script>
-</body></html>
+document.getElementById('dl').onclick=function(){generate();var b=new Blob([document.getElementById('out').value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='isp-template.rsc';a.click()};
+show();
+</script><script src="i18n.js?v=12"></script></body></html>
