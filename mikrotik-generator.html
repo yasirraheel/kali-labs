@@ -41,5 +41,5 @@ document.querySelectorAll('input').forEach(function(e){e.addEventListener('input
 loadWiz();counts();
 function ipstr(n){return [24,16,8,0].map(function(s){return Math.floor(n/Math.pow(2,s))%256}).join('.')}
 [['zagw','zapool'],['zbgw','zbpool']].forEach(function(pair){var g=document.getElementById(pair[0]),pl=document.getElementById(pair[1]);g.addEventListener('input',function(){var m=g.value.match(/\/(\d+)/);if(!m)return;var usable=Math.pow(2,32-+m[1])-2;var start=pl.value.split('-')[0].trim();pl.value=start+'-'+ipstr(ipn(start)+usable-2);counts();saveWiz();});});
-show();saveWiz();
-</script><script src="i18n.js?v=12"></script></body></html>
+document.getElementById('zagw').dispatchEvent(new Event('input'));show();saveWiz();
+</script><script src="components.js?v=1"></script><script src="i18n.js?v=12"></script></body></html>
