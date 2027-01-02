@@ -25,9 +25,9 @@ if(v('radon')==='yes'){L.push('/radius add service=ppp address='+v('radip')+' se
 if(v('fw')==='yes'){L.push('/ip firewall filter add chain=input connection-state=established,related action=accept');L.push('/ip firewall filter add chain=input in-interface='+v('wanport')+' action=drop');}
 if(v('ntp'))L.push('/system ntp client set enabled=yes servers='+v('ntp'));
 document.getElementById('out').value=L.join('\n');}
-document.getElementById('next').onclick=function(){if(cur<total-1)cur++;show()};
-document.getElementById('skip').onclick=function(){if(cur<total-1)cur++;show()};
-document.getElementById('back').onclick=function(){if(cur>0)cur--;show()};
+document.getElementById('next').onclick=function(){if(cur<total-1)cur++;show();saveWiz()};
+document.getElementById('skip').onclick=function(){if(cur<total-1)cur++;show();saveWiz()};
+document.getElementById('back').onclick=function(){if(cur>0)cur--;show();saveWiz()};
 document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(document.getElementById('out').value)};
 document.getElementById('dl').onclick=function(){generate();var b=new Blob([document.getElementById('out').value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='isp-template.rsc';a.click()};
 document.querySelectorAll('input[name=wantype]').forEach(function(r){r.onchange=function(){document.getElementById('wantype').value=r.value;document.getElementById('staticfields').style.display=r.value==='static'?'block':'none';document.getElementById('pppoefields').style.display=r.value==='pppoe'?'block':'none';}});
@@ -35,5 +35,9 @@ document.querySelectorAll('input[name=wantype]').forEach(function(r){r.onchange=
 function ipn(ip){return ip.split('.').reduce(function(a,b){return a*256+ +b},0)}
 function counts(){[['zagw','zapool'],['zbgw','zbpool']].forEach(function(pair){var g=document.getElementById(pair[0]),pl=document.getElementById(pair[1]);if(!g||!pl)return;var m=g.value.match(/\/(\d+)/);var usable=m?Math.pow(2,32-+m[1])-2:0;var r=pl.value.split('-');var pool=(r.length===2)?(ipn(r[1].trim())-ipn(r[0].trim())+1):0;var el=document.getElementById(pair[0]+'count');if(!el){el=document.createElement('p');el.id=pair[0]+'count';el.className='hint';el.style.fontWeight='bold';el.style.color='#116466';pl.parentNode.after(el);}el.textContent='Gateway network usable addresses: '+usable+' | Pool users: '+pool;});}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',counts)});counts();
-show();
+function saveWiz(){var d={cur:cur};document.querySelectorAll('input').forEach(function(e){if(e.type==='radio')d[e.name]=document.querySelector('input[name='+e.name+']:checked')?.value;else if(e.type==='checkbox')d[e.id]=e.checked;else d[e.id]=e.value;});localStorage.setItem('mikrotik-wizard',JSON.stringify(d));}
+function loadWiz(){try{var d=JSON.parse(localStorage.getItem('mikrotik-wizard')||'{}');Object.keys(d).forEach(function(k){if(k==='cur'){cur=d.cur||0;return;}var e=document.getElementById(k);if(e){if(e.type==='checkbox')e.checked=d[k];else e.value=d[k];}var r=document.querySelector('input[name='+k+'][value="'+d[k]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change'));}});['zbon','radon','fw'].forEach(function(id){var c=document.getElementById(id+'check');if(c)document.getElementById(id).value=c.checked?'yes':'no';});}catch(e){}}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',saveWiz);e.addEventListener('change',saveWiz);});
+loadWiz();counts();
+show();saveWiz();
 </script><script src="i18n.js?v=12"></script></body></html>
