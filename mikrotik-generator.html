@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MikroTik ISP Config Generator - Kali Lab</title><link rel="stylesheet" href="style.css?v=32"></head>
+<body>
+<div class="topbar"><a class="brand" href="./"><span class="mark">KL</span><span>Kali Lab</span></a><select class="lang-select" aria-label="Language"><option value="ur">Urdu</option><option value="en">English</option></select><a class="topnote-link" href="security-plus.html">Security+ Blueprint</a></div>
+<main>
+<h2>MikroTik ISP Config Generator</h2>
+<p><span data-ur="Form bharo, neeche .rsc configuration file ban jayegi. File router ke Files mein upload karke import karo. Pehle lab mein test karo." data-en="Fill the form, the .rsc configuration file is generated below. Upload it in router Files and import. Test in lab first.">Form bharo, neeche .rsc configuration file ban jayegi. File router ke Files mein upload karke import karo. Pehle lab mein test karo.</span></p>
+<div class="step"><span class="stepno">Router</span>
+<label>Router name <input id="name" value="Mianwali-Core"></label>
+<label>Admin password <input id="adminpass" value=""></label>
+</div>
+<div class="step"><span class="stepno">WAN - Provider</span>
+<label>WAN port <input id="wanport" value="ether1"></label>
+<label>WAN type <select id="wantype"><option value="dhcp">DHCP</option><option value="static">Static public address</option></select></label>
+<label>Public address / mask <input id="wanip" value="203.0.113.2/29"></label>
+<label>Provider gateway <input id="wangw" value="203.0.113.1"></label>
+</div>
+<div class="step"><span class="stepno">Zones - Users</span>
+<label>Zone A port <input id="zap" value="ether2"></label>
+<label>Zone A gateway <input id="zagw" value="192.168.88.1/24"></label>
+<label>Zone A pool <input id="zapool" value="10.10.0.2-10.10.0.254"></label>
+<label>Zone B on <select id="zbon"><option value="no">No</option><option value="yes">Yes</option></select></label>
+<label>Zone B port <input id="zbp" value="ether4"></label>
+<label>Zone B gateway <input id="zbgw" value="192.168.89.1/24"></label>
+<label>Zone B pool <input id="zbpool" value="10.10.1.2-10.10.1.254"></label>
+</div>
+<div class="step"><span class="stepno">Package</span>
+<label>Package name <input id="pkg" value="pppoe-profile"></label>
+<label>Upload / Download <input id="rate" value="10M/10M"></label>
+<label>DNS <input id="dns" value="8.8.8.8"></label>
+</div>
+<div class="step"><span class="stepno">Management</span>
+<label>Management port <input id="mgmtp" value="ether3"></label>
+<label>Management address <input id="mgmtip" value="192.168.99.1/24"></label>
+</div>
+<div class="step"><span class="stepno">RADIUS</span>
+<label>RADIUS on <select id="radon"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>RADIUS server address <input id="radip" value="127.0.0.1"></label>
+<label>Shared secret <input id="radsecret" value="radius123"></label>
+</div>
+<div class="step"><span class="stepno">Firewall</span>
+<label>WAN se management band <select id="fw"><option value="yes">Yes</option><option value="no">No, lab login WAN se hai</option></select></label>
+</div>
+<p><button id="gen" type="button">Generate .rsc</button> <button id="dl" type="button">Download .rsc</button> <button id="copy" type="button">Copy</button></p>
+<textarea id="out" rows="28" style="width:100%;font-family:monospace;font-size:15px"></textarea>
+</main>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function generate(){
+ var L=[];
+ L.push('# MikroTik ISP template - test in lab first, Safe Mode on');
+ L.push('/system identity set name="'+v('name')+'"');
+ if(v('adminpass')) L.push('/user set admin password="'+v('adminpass')+'"');
+ if(v('wantype')==='dhcp'){L.push('/ip dhcp-client add interface='+v('wanport')+' disabled=no');}
+ else{L.push('/ip address add address='+v('wanip')+' interface='+v('wanport'));L.push('/ip route add dst-address=0.0.0.0/0 gateway='+v('wangw'));}
+ L.push('/ip address add address='+v('zagw')+' interface='+v('zap'));
+ L.push('/ip pool add name=pppoe-pool-a ranges='+v('zapool'));
+ if(v('zbon')==='yes'){L.push('/ip address add address='+v('zbgw')+' interface='+v('zbp'));L.push('/ip pool add name=pppoe-pool-b ranges='+v('zbpool'));}
+ L.push('/ip address add address='+v('mgmtip')+' interface='+v('mgmtp'));
+ L.push('/ip firewall nat add chain=srcnat out-interface='+v('wanport')+' action=masquerade');
+ var local=v('zagw').split('/')[0];
+ L.push('/ppp profile add name='+v('pkg')+' local-address='+local+' remote-address=pppoe-pool-a dns-server='+v('dns')+' rate-limit='+v('rate'));
+ L.push('/interface pppoe-server server add service-name=ISP-PPPoE interface='+v('zap')+' default-profile='+v('pkg')+' disabled=no');
+ if(v('zbon')==='yes')L.push('/interface pppoe-server server add service-name=ISP-PPPoE-B interface='+v('zbp')+' default-profile='+v('pkg')+' disabled=no');
+ if(v('radon')==='yes'){
+   L.push('/radius add service=ppp address='+v('radip')+' secret="'+v('radsecret')+'"');
+   L.push('/ppp aaa set use-radius=yes accounting=yes');
+   if(v('radip')==='127.0.0.1'){L.push('/user-manager set enabled=yes');L.push('/user-manager router add name="'+v('name')+'" address=127.0.0.1 shared-secret="'+v('radsecret')+'"');}
+ }
+ if(v('fw')==='yes'){
+   L.push('/ip firewall filter add chain=input connection-state=established,related action=accept');
+   L.push('/ip firewall filter add chain=input in-interface='+v('wanport')+' action=drop');
+ }
+ document.getElementById('out').value=L.join('\n');
+}
+document.getElementById('gen').onclick=generate;
+document.querySelectorAll('input,select').forEach(function(e){e.oninput=generate});
+document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(document.getElementById('out').value)};
+document.getElementById('dl').onclick=function(){var b=new Blob([document.getElementById('out').value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='isp-template.rsc';a.click()};
+generate();
+</script>
+<script src="i18n.js?v=12"></script>
+</body></html>
