@@ -39,5 +39,7 @@ function saveWiz(){var d={cur:cur};document.querySelectorAll('input').forEach(fu
 function loadWiz(){try{var d=JSON.parse(localStorage.getItem('mikrotik-wizard')||'{}');Object.keys(d).forEach(function(k){if(k==='cur'){cur=d.cur||0;return;}var e=document.getElementById(k);if(e){if(e.type==='checkbox')e.checked=d[k];else e.value=d[k];}var r=document.querySelector('input[name='+k+'][value="'+d[k]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change'));}});['zbon','radon','fw'].forEach(function(id){var c=document.getElementById(id+'check');if(c)document.getElementById(id).value=c.checked?'yes':'no';});}catch(e){}}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',saveWiz);e.addEventListener('change',saveWiz);});
 loadWiz();counts();
+function ipstr(n){return [24,16,8,0].map(function(s){return Math.floor(n/Math.pow(2,s))%256}).join('.')}
+[['zagw','zapool'],['zbgw','zbpool']].forEach(function(pair){var g=document.getElementById(pair[0]),pl=document.getElementById(pair[1]);g.addEventListener('input',function(){var m=g.value.match(/\/(\d+)/);if(!m)return;var usable=Math.pow(2,32-+m[1])-2;var start=pl.value.split('-')[0].trim();pl.value=start+'-'+ipstr(ipn(start)+usable-2);counts();saveWiz();});});
 show();saveWiz();
 </script><script src="i18n.js?v=12"></script></body></html>
