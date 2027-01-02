@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
 <title>MikroTik CHR - ISP Practice - Kali Lab</title>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><select class="lang-select" aria-label="Language"><option value="ur">Urdu</option><option value="en">English</option></select><a class="topnote-link" href="security-plus.html">Security+ Blueprint</a></div>
@@ -56,6 +56,16 @@
 <div class="cmd"><code>ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</code><button type="button">Copy</button></div>
 <div class="cmd"><code>system backup save name=before-change</code><button type="button">Copy</button></div>
 <p>Lab mein jo seekha, wohi command asal router par chalegi. Farq sirf itna hai ke lab mein WAN address DHCP se aya, asal par static lagega, aur lab mein console tha, asal par WinBox hoga.</p>
+<div class="callout"><h4>Asal hardware se pehla connection - Neighbors kaise show hota hai</h4>
+<p>MikroTik har port par ek chhota signal bhejta rehta hai, is ka naam MNDP hai. Us mein router ka MAC address, naam aur version hota hai. Jo bhi cheez usi cable ya usi switch par judi ho, WinBox woh signal sun kar Neighbors mein dikha deta hai. Is ke liye address hona zaroori nahi, naya router jis par koi address laga hi nahi, woh bhi Neighbors mein nazar aa jata hai.</p>
+<ul>
+<li>Laptop ki LAN cable, UTP cable, seedha MikroTik ke kisi khali port mein lagao, masalan ether2 ya ether3</li>
+<li>Laptop par WinBox kholo, Neighbors tab mein router aa jayega</li>
+<li>Us par click karo, MAC address Connect to mein aa jayega, login admin, password khali, Connect dabao</li>
+<li>Beech mein switch ho tab bhi chalega, bas laptop aur MikroTik ek hi switch par hon, ek hi VLAN mein. Pehli dafa seedhi cable sab se safe hai</li>
+<li>Jis port se login ho, usi port ki setting badalte hue ehtiyat karo, galat setting se apna hi connection kat sakta hai. Management ke liye ek port alag rakho, masalan ether5 sirf laptop ke liye, ether2 LAN users ke liye</li>
+</ul>
+<p>Flow yaad rakho: provider fiber, media converter, MikroTik ether1 WAN, MikroTik ether2 LAN, switch ya OLT, fiber, user ONT, user router. User PPPoE se login karega, woh login MikroTik tak ayega.</p></div>
 </article></main>
 <footer class="site-footer">
 <div class="footer-grid">

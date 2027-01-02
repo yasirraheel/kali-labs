@@ -136,3 +136,6 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .lang-select{background:transparent;color:#FFCB9A;border:1px solid #D9B08C;border-radius:8px;padding:7px 12px;font-weight:bold;font-size:15px}
 .lang-select:hover{background:#116466;color:#fff}
 .lang-select option{background:#2C3531;color:#fff}
+
+.callout{background:#FFF3E0;border:2px solid #D9B08C;border-left:8px solid #116466;border-radius:8px;padding:16px 20px;margin:18px 0}
+.callout h4{margin:0 0 8px;color:#116466;font-size:18px}
