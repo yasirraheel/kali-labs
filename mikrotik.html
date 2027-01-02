@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23116466%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27bold%27 fill=%27%23FFCB9A%27 text-anchor=%27middle%27%3EKL%3C/text%3E%3C/svg%3E">
+<title>MikroTik CHR - ISP Practice - Kali Lab</title>
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="./" title="Refresh"><span class="mark">KL</span><span>Kali Lab</span></a><select class="lang-select" aria-label="Language"><option value="ur">Urdu</option><option value="en">English</option></select><a class="topnote-link" href="security-plus.html">Security+ Blueprint</a></div>
+<nav class="tabs"><a href="index.html" class="active">Home</a><a href="lab-setup.html">Lab Setup</a><a href="nmap.html">Nmap</a><a href="web-service.html">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a><a href="mikrotik.html">MikroTik</a><a href="next-steps.html">Next Steps</a></nav>
+<main><article class="article"><h2>MikroTik CHR - ISP Practice</h2>
+<p><strong>Maqsad.</strong> MikroTik pehli dafa seekhna hai, is liye practice CHR par hogi, asal client ke router par nahi. Tartib ye hai: pehle CHR lab aur WAN, phir LAN, pool aur NAT, phir local PPPoE test, us ke baad RADIUS, speed package, accounting aur firewall. Model, users, bandwidth aur RADIUS server confirm kiye baghair client ko quote ya pakki commitment nahi deni.</p>
+<h3>Step 1 - CHR on karo aur login karo</h3>
+<p>VMware mein MikroTik CHR power on karo. Hamaray lab mein version 7.21.5 hai. Login mein admin likho, password khali chor kar Enter dabao. Licence dekhne ka poochay to n dabao. Phir naya password set karo, ye password kahin likh lo.</p>
+<h3>Step 2 - Cursor ka masla</h3>
+<p>CHR console mein cursor phans jata hai aur Ctrl+Alt dabaye baghair bahar nahi ata. Wajah ye hai ke MikroTik CHR mein VMware Tools nahi hota. Hal ye hai ke console sirf pehli dafa use karo, address lagao, phir saara kaam WinBox se Windows par karo.</p>
+<h3>Step 3 - Interface dekho</h3>
+<div class="cmd"><code>interface print</code><button type="button">Copy</button></div>
+<ul><li>Hamari CHR mein sirf ek interface aya, ether1, aur woh running tha, R ka nishan running ka hai</li><li>ISP lab ke liye kam az kam do interface chahiye, ek WAN, ek LAN</li><li>Doosra adapter VMware se add hoga</li></ul>
+<h3>Step 4 - ether1 ko address dilwao</h3>
+<div class="cmd"><code>ip dhcp-client add interface=ether1 disabled=no</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip address print</code><button type="button">Copy</button></div>
+<ul><li>Address aa jaye to WinBox usi address par khulega</li><li>Address na aye to VMware mein CHR ke adapter ki setting dekho, NAT par hai ya host-only par</li></ul>
+</article></main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div><div class="brand"><span class="mark">KL</span><span>Kali Lab</span></div><p>Security+ and ethical hacking practice, step by step, attack and defense together. Practice only on your own lab machines.</p></div>
+<div><h4>Topics</h4><a href="lab-setup.html">Lab Setup</a><a href="nmap.html">Nmap</a><a href="web-service.html">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a></div>
+<div><h4>Lab</h4><p>Kali-1 192.168.10.128</p><p>Kali-2 192.168.20.128</p><p>R1 - R2 Routing</p><p>NAT Overload</p></div>
+</div>
+<div class="footer-bottom">Kali Lab - updated as practice moves forward</div>
+</footer>
+<button id="toTop" title="Back to top">&#8593;</button>
+<script src="script.js?v=19"></script>
+<script src="i18n.js?v=4"></script>
+</body>
+</html>
