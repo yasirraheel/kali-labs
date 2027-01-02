@@ -150,3 +150,8 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .stepno{display:block;border:3px solid #116466;border-radius:10px;padding:12px 20px;font-weight:800;font-size:30px;color:#fff;background:#116466;margin-bottom:16px;text-align:left}
 .tabs a{border:2px solid #116466;background:#fff;color:#116466;border-radius:24px;padding:9px 20px;font-size:15px;font-weight:bold;text-decoration:none}
 .tabs a:hover{background:#116466;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{display:block;background:#fff;border:2px solid #116466;border-radius:16px;padding:26px;text-decoration:none;color:#2C3531;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(44,53,49,.25)}
+.card h3{margin:0 0 10px;color:#116466;font-size:26px}
+.card p{margin:0}
