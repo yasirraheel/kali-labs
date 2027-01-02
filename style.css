@@ -140,4 +140,4 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .callout{background:#FFF3E0;border:2px solid #D9B08C;border-left:8px solid #116466;border-radius:8px;padding:16px 20px;margin:18px 0}
 .callout h4{margin:0 0 8px;color:#116466;font-size:18px}
 
-.shot{margin:14px 0}.shot img{max-width:100%;height:auto;border:1px solid #D9B08C;border-radius:8px}.shot figcaption{font-size:14px;color:#444;margin-top:6px}
+.shot{margin:14px 0}.shot img{max-width:60%;height:auto;border:1px solid #D9B08C;border-radius:8px}.shot figcaption{font-size:14px;color:#444;margin-top:6px}
