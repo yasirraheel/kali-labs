@@ -164,3 +164,5 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .btn{background:#116466;color:#fff;border:0;border-radius:8px;padding:12px 26px;font-size:17px;font-weight:bold;cursor:pointer;margin:6px 8px 6px 0}.btn:hover{background:#0d4f50}
 
 #savedCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}#savedCards .card{margin:0;padding:20px}@media(max-width:700px){#savedCards{grid-template-columns:1fr}}
+
+input[type=checkbox]{width:auto!important;margin:8px 0;transform:scale(1.4)}
