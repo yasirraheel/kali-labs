@@ -21,7 +21,16 @@
 <ul><li>SSH service khud apna naam aur version bhejti hai, isay banner kehte hain</li><li>Victim par netcat chalana zaroori nahi, service khud jawab deti hai</li><li>Aam port yaad rakho, 22 SSH, 21 FTP, 25 SMTP, 80 HTTP, 443 HTTPS</li><li>Service ghair aam port par bhi chal sakti hai, jaise SSH 2222 par, lekin Nmap usay dhoondh leta hai aur banner bata deta hai ye SSH hai</li><li>Port badalna asal hifazat nahi, asal hifazat mazboot password, key login aur lockout hai</li></ul>
 <h3>Step 4 - Bind shell aur reverse shell</h3>
 <ul><li>Bind shell mein netcat victim par sunta hai aur attacker connect karta hai, firewall aksar andar anay wala connection rok deta hai</li><li>Reverse shell mein netcat attacker par sunta hai aur victim par chala payload khud wapas connect karta hai, bahar janay wala connection aksar allow hota hai</li><li>Listener ka faida yehi hai, payload wapas call karta hai aur shell usi connection se mil jata hai</li></ul></article></main>
-<footer class="site-footer">
+<main><h2>All Topics</h2><div class="cards">
+<a class="card" href="lab-setup.html"><h3>Lab Setup</h3><p>Kali, routers, topology aur pehla setup.</p></a>
+<a class="card" href="nmap.html"><h3>Nmap</h3><p>Port scanning, service aur version check.</p></a>
+<a class="card" href="web-service.html"><h3>Web Service</h3><p>Python web server aur us ki kamzori.</p></a>
+<a class="card" href="password-attacks.html"><h3>Password Attacks</h3><p>Dictionary attack aur defense.</p></a>
+<a class="card" href="netcat.html"><h3>Netcat</h3><p>Listener, connection aur payload.</p></a>
+<a class="card" href="mikrotik-lab.html"><h3>MikroTik Lab</h3><p>VMware CHR par ISP practice, PPPoE aur RADIUS.</p></a>
+<a class="card" href="mikrotik-real.html"><h3>MikroTik Real ISP</h3><p>Asal hardware par ISP setup, zones aur billing.</p></a>
+<a class="card" href="next-steps.html"><h3>Next Steps</h3><p>Aage kya seekhna hai, tartib se.</p></a>
+</div></main><footer class="site-footer">
 <div class="footer-grid">
 <div><div class="brand"><span class="mark">KL</span><span>Kali Lab</span></div><p>Security+ and ethical hacking practice, step by step, attack and defense together. Practice only on your own lab machines.</p></div>
 <div><h4>Topics</h4><a href="lab-setup.html">Lab Setup</a><a href="nmap.html">Nmap</a><a href="web-service.html">Web Service</a><a href="password-attacks.html">Password Attacks</a><a href="netcat.html">Netcat</a></div>
