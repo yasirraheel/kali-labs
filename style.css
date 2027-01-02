@@ -166,3 +166,49 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 #savedCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}#savedCards .card{margin:0;padding:20px}@media(max-width:700px){#savedCards{grid-template-columns:1fr}}
 
 input[type=checkbox]{width:auto!important;margin:8px 0;transform:scale(1.4)}
+
+/* GNS3 guide */
+html,body{overflow-x:hidden}
+.guide-hero h1{font-size:52px}
+.guide-article{max-width:1500px;margin:0 auto}
+.guide-step{box-shadow:0 4px 18px rgba(44,53,49,.08)}
+.guide-step h3{font-size:26px}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:22px 0}
+.flow-node{flex:1 1 150px;min-width:0;background:#2C3531;color:#fff;border:2px solid #116466;border-radius:12px;padding:16px;text-align:center}
+.flow-node strong{display:block;color:#FFCB9A;font-size:20px;overflow-wrap:anywhere}
+.flow-node span{display:block;color:#D1E8E2;font-size:15px;overflow-wrap:anywhere}
+.flow-arrow{display:flex;align-items:center;color:#116466;font-size:30px;font-weight:bold}
+.guide-shot{background:#f7fbf9;border:2px solid #b9d4ce;border-radius:14px;padding:14px;margin:20px 0;min-width:0}
+.shot-label{display:inline-block;background:#116466;color:#FFCB9A;border-radius:8px;padding:6px 12px;font-weight:bold;font-size:15px;margin-bottom:12px;max-width:100%;overflow-wrap:anywhere}
+.guide-shot img{display:block;width:100%;max-width:1180px;height:auto;margin:0 auto;background:#fff}
+.guide-shot figcaption{max-width:1180px;margin:10px auto 0;color:#2C3531;font-size:16px}
+.result-box{background:#e7f4ef;border:2px solid #116466;border-left:8px solid #116466;border-radius:10px;padding:16px 20px;margin:18px 0}
+.warn-box{background:#fff3e0;border:2px solid #D9B08C;border-left:8px solid #b7791f;border-radius:10px;padding:16px 20px;margin:18px 0}
+.result-box strong,.warn-box strong{color:#116466}
+.clickpath{overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}
+.facts{min-width:0}
+.facts th,.facts td{overflow-wrap:anywhere}
+@media(max-width:700px){
+ .guide-hero h1{font-size:38px;letter-spacing:3px}
+ .guide-article{padding:22px 16px}
+ .guide-step{padding:16px}
+ .guide-step h3{font-size:22px}
+ .stepno{font-size:19px}
+ .stepno .gui-nav{font-size:14px}
+ .flow{display:grid;grid-template-columns:1fr;gap:8px}
+ .flow-arrow{justify-content:center;transform:rotate(90deg);font-size:24px;line-height:1}
+ .guide-shot{padding:10px}
+ .topbar{padding:10px 14px;gap:8px}
+ .brand{font-size:17px;gap:8px}
+ .mark{width:36px;height:36px}
+ .lang-select{margin-right:0;padding:6px 8px}
+ .topnote-link{padding:6px 9px;font-size:14px}
+ main{padding-left:14px;padding-right:14px}
+}
+@media(max-width:480px){
+ .topnote-link{display:none}
+ .hero{padding:34px 18px 28px}
+ .hero .kicker{letter-spacing:2px}
+ .cards{grid-template-columns:1fr}
+}

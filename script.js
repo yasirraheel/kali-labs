@@ -20,3 +20,4 @@ cards.forEach(function(c){io.observe(c)});
 var toTop=document.getElementById('toTop');
 window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>300)});
 toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+// word level fallback for English mode
