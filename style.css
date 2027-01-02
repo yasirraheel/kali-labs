@@ -141,3 +141,7 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .callout h4{margin:0 0 8px;color:#116466;font-size:18px}
 
 .shot{margin:14px 0}.shot img{max-width:60%;height:auto;border:1px solid #D9B08C;border-radius:8px}.shot figcaption{font-size:14px;color:#444;margin-top:6px}
+.facts{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+.facts th,.facts td{border:1px solid #b9d4ce;padding:10px 12px;text-align:left;vertical-align:top}
+.facts th{background:#116466;color:#fff}
+.facts tr:nth-child(even) td{background:#eef6f3}
