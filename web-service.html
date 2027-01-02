@@ -12,24 +12,24 @@
 
 
 <main><article class="article"><h2>Web Service and Directory Listing</h2>
-<p><strong>Maqsad.</strong> Samajhna hai ke web service khulnay se kitni maloomat bahar jati hai, aur ghalat jagah se service chalane se poora folder duniya ke saamne aa jata hai.</p>
-<h3>Step 1 - Kali-2 par web service chalao</h3><div class="cmd"><code>python3 -m http.server 8000</code><button type="button">Copy</button></div>
-<ul><li>python3 Python version 3 hai</li><li>-m ka matlab hai module chalao</li><li>http.server module ka naam hai, HTTP ka full naam HyperText Transfer Protocol hai</li><li>8000 woh port hai jis par service sunegi</li></ul>
-<h3>Step 2 - Kali-1 se scan karo</h3><div class="cmd"><code>nmap -sV -p 8000 192.168.20.128</code><button type="button">Copy</button></div>
-<ul><li>-p Nmap mein port ka matlab hai, har tool ke option alag hotay hain</li><li>Result mein Python ka version nazar aya</li><li>Version dikhana information disclosure hai, attacker ko kamzori dhoondhne mein madad milti hai</li></ul>
-<h3>Step 3 - Service se data mango</h3><div class="cmd"><code>curl http://192.168.20.128:8000</code><button type="button">Copy</button></div>
-<ul><li>curl ka full naam Client URL hai, ye browser ke baghair web se data mangta hai</li><li>Address ke baad colon 8000 port batata hai</li><li>Jawab mein Kali-2 ke home folder ki poori list aa gayi</li><li>Isay directory listing kehte hain, ye ek mashhoor kamzori hai</li><li>Web service kabhi home folder se mat chalao, hamesha alag khali folder rakho aur authentication lagao</li></ul>
-<h3>Step 4 - Service band karo</h3>
-<p>Kali-2 par Ctrl+C dabao, service band ho jayegi. Phir dobara scan karke tasdeeq karo ke port closed hai. Kaam khatam honay par service band karna bhi defense ka hissa hai.</p></article></main>
+<p><strong><span data-ur="Maqsad." data-en="Purpose.">Maqsad.</span></strong><span data-ur="Samajhna hai ke web service khulnay se kitni maloomat bahar jati hai, aur ghalat jagah se service chalane se poora folder duniya ke saamne aa jata hai." data-en="Understand how much information a web service reveals, and how running it from the wrong folder exposes everything.">Samajhna hai ke web service khulnay se kitni maloomat bahar jati hai, aur ghalat jagah se service chalane se poora folder duniya ke saamne aa jata hai.</span></p>
+<h3><span data-ur="Step 1 - Kali-2 par web service chalao" data-en="Step 1 - Run the web service on Kali-2">Step 1 - Kali-2 par web service chalao</span></h3><div class="cmd"><code>python3 -m http.server 8000</code><button type="button">Copy</button></div>
+<ul><li><span data-ur="python3 Python version 3 hai" data-en="python3 is Python version 3">python3 Python version 3 hai</span></li><li><span data-ur="-m ka matlab hai module chalao" data-en="-m means run a module">-m ka matlab hai module chalao</span></li><li><span data-ur="http.server module ka naam hai, HTTP ka full naam HyperText Transfer Protocol hai" data-en="http.server is the module name, HTTP stands for HyperText Transfer Protocol">http.server module ka naam hai, HTTP ka full naam HyperText Transfer Protocol hai</span></li><li><span data-ur="8000 woh port hai jis par service sunegi" data-en="8000 is the port the service will listen on">8000 woh port hai jis par service sunegi</span></li></ul>
+<h3><span data-ur="Step 2 - Kali-1 se scan karo" data-en="Step 2 - Scan from Kali-1">Step 2 - Kali-1 se scan karo</span></h3><div class="cmd"><code>nmap -sV -p 8000 192.168.20.128</code><button type="button">Copy</button></div>
+<ul><li><span data-ur="-p Nmap mein port ka matlab hai, har tool ke option alag hotay hain" data-en="-p means port in Nmap, every tool has different options">-p Nmap mein port ka matlab hai, har tool ke option alag hotay hain</span></li><li><span data-ur="Result mein Python ka version nazar aya" data-en="The result showed the Python version">Result mein Python ka version nazar aya</span></li><li><span data-ur="Version dikhana information disclosure hai, attacker ko kamzori dhoondhne mein madad milti hai" data-en="Showing the version is information disclosure, it helps attackers find weaknesses">Version dikhana information disclosure hai, attacker ko kamzori dhoondhne mein madad milti hai</span></li></ul>
+<h3><span data-ur="Step 3 - Service se data mango" data-en="Step 3 - Request data from the service">Step 3 - Service se data mango</span></h3><div class="cmd"><code>curl http://192.168.20.128:8000</code><button type="button">Copy</button></div>
+<ul><li><span data-ur="curl ka full naam Client URL hai, ye browser ke baghair web se data mangta hai" data-en="curl stands for Client URL, it fetches web data without a browser">curl ka full naam Client URL hai, ye browser ke baghair web se data mangta hai</span></li><li><span data-ur="Address ke baad colon 8000 port batata hai" data-en="Colon 8000 after the address states the port">Address ke baad colon 8000 port batata hai</span></li><li><span data-ur="Jawab mein Kali-2 ke home folder ki poori list aa gayi" data-en="The reply listed Kali-2 home folder completely">Jawab mein Kali-2 ke home folder ki poori list aa gayi</span></li><li><span data-ur="Isay directory listing kehte hain, ye ek mashhoor kamzori hai" data-en="This is called directory listing, a well known weakness">Isay directory listing kehte hain, ye ek mashhoor kamzori hai</span></li><li><span data-ur="Web service kabhi home folder se mat chalao, hamesha alag khali folder rakho aur authentication lagao" data-en="Never run a web service from the home folder, always use a separate empty folder with authentication">Web service kabhi home folder se mat chalao, hamesha alag khali folder rakho aur authentication lagao</span></li></ul>
+<h3><span data-ur="Step 4 - Service band karo" data-en="Step 4 - Stop the service">Step 4 - Service band karo</span></h3>
+<p><span data-ur="Kali-2 par Ctrl+C dabao, service band ho jayegi. Phir dobara scan karke tasdeeq karo ke port closed hai. Kaam khatam honay par service band karna bhi defense ka hissa hai." data-en="Press Ctrl+C on Kali-2 to stop the service. Rescan to confirm the port is closed. Stopping services when done is also part of defense.">Kali-2 par Ctrl+C dabao, service band ho jayegi. Phir dobara scan karke tasdeeq karo ke port closed hai. Kaam khatam honay par service band karna bhi defense ka hissa hai.</span></p></article></main>
 <main><h2>All Topics</h2><div class="cards">
-<a class="card" href="lab-setup.html"><h3>Lab Setup</h3><p>Kali, routers, topology aur pehla setup.</p></a>
-<a class="card" href="nmap.html"><h3>Nmap</h3><p>Port scanning, service aur version check.</p></a>
-<a class="card" href="web-service.html"><h3>Web Service</h3><p>Python web server aur us ki kamzori.</p></a>
-<a class="card" href="password-attacks.html"><h3>Password Attacks</h3><p>Dictionary attack aur defense.</p></a>
-<a class="card" href="netcat.html"><h3>Netcat</h3><p>Listener, connection aur payload.</p></a>
-<a class="card" href="mikrotik-lab.html"><h3>MikroTik Lab</h3><p>VMware CHR par ISP practice, PPPoE aur RADIUS.</p></a>
-<a class="card" href="mikrotik-real.html"><h3>MikroTik Real ISP</h3><p>Asal hardware par ISP setup, zones aur billing.</p></a>
-<a class="card" href="next-steps.html"><h3>Next Steps</h3><p>Aage kya seekhna hai, tartib se.</p></a>
+<a class="card" href="lab-setup.html"><h3>Lab Setup</h3><p><span data-ur="Kali, routers, topology aur pehla setup." data-en="Kali, routers, topology and first setup.">Kali, routers, topology aur pehla setup.</span></p></a>
+<a class="card" href="nmap.html"><h3>Nmap</h3><p><span data-ur="Port scanning, service aur version check." data-en="Port scanning, service and version check.">Port scanning, service aur version check.</span></p></a>
+<a class="card" href="web-service.html"><h3>Web Service</h3><p><span data-ur="Python web server aur us ki kamzori." data-en="Python web server and its weakness.">Python web server aur us ki kamzori.</span></p></a>
+<a class="card" href="password-attacks.html"><h3>Password Attacks</h3><p><span data-ur="Dictionary attack aur defense." data-en="Dictionary attack and defense.">Dictionary attack aur defense.</span></p></a>
+<a class="card" href="netcat.html"><h3>Netcat</h3><p><span data-ur="Listener, connection aur payload." data-en="Listener, connection and payload.">Listener, connection aur payload.</span></p></a>
+<a class="card" href="mikrotik-lab.html"><h3>MikroTik Lab</h3><p><span data-ur="VMware CHR par ISP practice, PPPoE aur RADIUS." data-en="ISP practice on VMware CHR, PPPoE and RADIUS.">VMware CHR par ISP practice, PPPoE aur RADIUS.</span></p></a>
+<a class="card" href="mikrotik-real.html"><h3>MikroTik Real ISP</h3><p><span data-ur="Asal hardware par ISP setup, zones aur billing." data-en="ISP setup on real hardware, zones and billing.">Asal hardware par ISP setup, zones aur billing.</span></p></a>
+<a class="card" href="next-steps.html"><h3>Next Steps</h3><p><span data-ur="Aage kya seekhna hai, tartib se." data-en="What to learn next, in order.">Aage kya seekhna hai, tartib se.</span></p></a>
 </div></main><footer class="site-footer">
 <div class="footer-grid">
 <div><div class="brand"><span class="mark">KL</span><span>Kali Lab</span></div><p>Security+ and ethical hacking practice, step by step, attack and defense together. Practice only on your own lab machines.</p></div>
@@ -40,6 +40,6 @@
 </footer>
 <button id="toTop" title="Back to top">&#8593;</button>
 <script src="script.js?v=19"></script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
 </body>
 </html>
