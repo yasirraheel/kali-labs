@@ -23,6 +23,20 @@
 <div class="cmd"><code>ip dhcp-client add interface=ether1 disabled=no</code><button type="button">Copy</button></div>
 <div class="cmd"><code>ip address print</code><button type="button">Copy</button></div>
 <ul><li>Address aa jaye to WinBox usi address par khulega</li><li>Address na aye to VMware mein CHR ke adapter ki setting dekho, NAT par hai ya host-only par</li></ul>
+<h3>Step 5 - DHCP searching par atka, wajah adapter</h3>
+<div class="cmd"><code>ip dhcp-client print</code><button type="button">Copy</button></div>
+<ul><li>Status searching tha, matlab DHCP client address dhoondh raha tha lekin server jawab nahi de raha tha</li><li>VMware mein CHR ka adapter Custom VMnet10 par tha, wahan koi DHCP server nahi hai</li><li>Adapter ko NAT par kiya, ye ether1 hamara WAN banega, LAN ke liye doosra adapter VMnet10 par add hoga</li></ul>
+<h3>Step 6 - Interface down, asal wajah NAT service band</h3>
+<ul><li>NAT par karne ke baad bhi ether1 running nahi hua, R ka nishan nahi aya</li><li>Connected tick, adapter remove aur dobara add, sab try kiya, phir bhi link down raha</li><li>RouterOS mein ether1 disabled nahi tha, link hi down tha</li><li>Windows mein check kiya to VMware NAT Service STOPPED thi. Yehi wajah thi ke raat ko Cisco R1 ko bhi DHCP address nahi mila tha</li></ul>
+<div class="cmd"><code>sc query "VMware NAT Service"</code><button type="button">Copy</button></div>
+<p>Command Prompt Run as administrator se khol kar service start karo:</p>
+<div class="cmd"><code>net start "VMware NAT Service"</code><button type="button">Copy</button></div>
+<div class="cmd"><code>net start VMnetDHCP</code><button type="button">Copy</button></div>
+<h3>Step 7 - WAN tayyar, address aur internet check</h3>
+<div class="cmd"><code>interface print</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ip address print</code><button type="button">Copy</button></div>
+<div class="cmd"><code>ping 8.8.8.8 count=3</code><button type="button">Copy</button></div>
+<ul><li>ether1 par R aa gaya, running</li><li>DHCP se address mila 192.168.197.134/24</li><li>Ping 8.8.8.8, 3 bheje, 3 mile, packet loss 0 percent</li><li>WAN portion mukammal hai. Agla portion LAN adapter add karna aur WinBox se login karna hai</li></ul>
 </article></main>
 <footer class="site-footer">
 <div class="footer-grid">
