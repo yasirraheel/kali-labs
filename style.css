@@ -145,6 +145,6 @@ a.brand:hover{color:#FFCB9A;cursor:pointer}
 .facts th,.facts td{border:1px solid #b9d4ce;padding:10px 12px;text-align:left;vertical-align:top}
 .facts th{background:#116466;color:#fff}
 .facts tr:nth-child(even) td{background:#eef6f3}
-.step{border:2px solid var(--teal);border-radius:14px;padding:22px;margin:28px 0;background:#fff}
-.step h2{margin-top:0;color:var(--teal)}
-.stepno{display:block;border:3px solid var(--teal);border-radius:10px;padding:12px 20px;font-weight:800;font-size:30px;color:#fff;background:var(--teal);margin-bottom:16px;text-align:left}
+.step{border:2px solid #116466;border-radius:14px;padding:22px;margin:28px 0;background:#fff}
+.step h2{margin-top:0;color:#116466}
+.stepno{display:block;border:3px solid #116466;border-radius:10px;padding:12px 20px;font-weight:800;font-size:30px;color:#fff;background:#116466;margin-bottom:16px;text-align:left}
